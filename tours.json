@@ -32,6 +32,21 @@
       "slug": "lynx-2026"
     },
     {
+      "path": "iberian-lynx-2027/",
+      "title": {
+        "en": "The Iberian Lynx",
+        "he": "השונר האיברי"
+      },
+      "place": {
+        "en": "Spain",
+        "he": "ספרד"
+      },
+      "start": "2027-04-15",
+      "end": "2027-04-18",
+      "cover": "iberian-lynx-2027/photos/lynx.jpg",
+      "slug": "lynx-2027"
+    },
+    {
       "path": "pyrenees/",
       "title": {
         "en": "Heart of the Pyrenees",

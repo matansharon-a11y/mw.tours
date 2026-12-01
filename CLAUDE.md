@@ -8,7 +8,7 @@ commit finished work straight to `main`; there is no build step.
 - `index.html`: landing page ("Which expedition are you joining?"), lists the tours from `tours.json`.
 - `tours.json`: one entry per expedition: `path` (folder), `slug` (the id inside that page's
   `<script id="vault">`), `title`/`place` in `en` and `he`, `start`/`end` (YYYY-MM-DD), `cover`.
-- `<tour>/index.html` (`manas-kaziranga/`, `iberian-lynx/`, `pyrenees/`, `iceland/`, `ladakh/`, `kerkini/`): one expedition each, with its
+- `<tour>/index.html` (`manas-kaziranga/`, `iberian-lynx/`, `iberian-lynx-2027/`, `pyrenees/`, `iceland/`, `ladakh/`, `kerkini/`): one expedition each, with its
   own `img/`, `map/`, `photos/`. The trip content is encrypted in `<script id="vault">` with the
   expedition code (PBKDF2 + AES-GCM); never try to read or guess codes, and never write a code into a file.
 - `assets/members.js`: loaded by every tour. Traveler name on the code screen, Supabase sync of lists and
@@ -114,6 +114,8 @@ commit finished work straight to `main`; there is no build step.
 - Map days: each day has its own frame (`steps[].bbox`); days in a row with the same frame are spread automatically
   (`spreadDays`). A park day can carry `spot: {lonlat, he, en}`: a marked, labelled place shown on that day only.
 - The Flights block never shows a photo beside it (even if the vault has one); keep it that way in new tours.
+- `iberian-lynx-2027/` (`lynx-2027`, 15–18.04.2027) is a copy of `iberian-lynx/` with its own code: dates moved, the
+  November season text (lynx cubs, deer rut, weather) rewritten for April, no personal entries yet (1.12.2026).
 - A new expedition: copy an existing tour folder as the template, give it its own vault/maps/photos,
   add it to `tours.json` with its `slug`, then Matan connects it once in `/admin`.
 - Pages are Hebrew-first with English; check both and phone width before pushing.
