@@ -8,7 +8,7 @@ commit finished work straight to `main`; there is no build step.
 - `index.html`: landing page ("Which expedition are you joining?"), lists the tours from `tours.json`.
 - `tours.json`: one entry per expedition: `path` (folder), `slug` (the id inside that page's
   `<script id="vault">`), `title`/`place` in `en` and `he`, `start`/`end` (YYYY-MM-DD), `cover`.
-- `<tour>/index.html` (`manas-kaziranga/`, `iberian-lynx/`, `iberian-lynx-2027/`, `pyrenees/`, `iceland/`, `ladakh/`, `kerkini/`): one expedition each, with its
+- `<tour>/index.html` (`manas-kaziranga/`, `iberian-lynx/`, `iberian-lynx-2027/`, `tigers/`, `pyrenees/`, `iceland/`, `ladakh/`, `kerkini/`): one expedition each, with its
   own `img/`, `map/`, `photos/`. The trip content is encrypted in `<script id="vault">` with the
   expedition code (PBKDF2 + AES-GCM); never try to read or guess codes, and never write a code into a file.
 - `assets/members.js`: loaded by every tour. Traveler name on the code screen, Supabase sync of lists and
@@ -117,6 +117,10 @@ commit finished work straight to `main`; there is no build step.
 - `iberian-lynx-2027/` (`lynx-2027`, 15–18.04.2027) is a copy of `iberian-lynx/` with its own code: dates moved, the
   November season text (lynx cubs, deer rut, weather) rewritten for April, no personal entries yet (1.12.2026). Group size "To be confirmed" and no meeting time
   (no 11:00, Time TBC) until monday has them; spring text checked against sources 1.12.2026.
+- `tigers/` (`tigers-2027`, India Tigers, Bandhavgarh & Kanha, 26.3–3.4.2027), built 1.12.2026 from the website, PDF and monday:
+  Sentinel-2 map layers (delhi, region, bandhavgarh, kanha), OSM road Kings Lodge → Kanha Earth Lodge, a flight-style line
+  Delhi ⇄ the parks (domestic airport not confirmed yet), one spot per safari day spread across each park (zones not known yet),
+  stories fact-checked. Build files: the session's `tigers-map/build/` (build_geo.py, build_trip.py, stories.py).
 - A new expedition: copy an existing tour folder as the template, give it its own vault/maps/photos,
   add it to `tours.json` with its `slug`, then Matan connects it once in `/admin`.
 - Pages are Hebrew-first with English; check both and phone width before pushing.

@@ -105,6 +105,21 @@
       "end": "2027-02-14",
       "cover": "kerkini/photos/pelicans-sunset.jpg",
       "slug": "kerkini-2027"
+    },
+    {
+      "path": "tigers/",
+      "title": {
+        "en": "India Tigers",
+        "he": "טיגריסים בהודו"
+      },
+      "place": {
+        "en": "Bandhavgarh & Kanha, India",
+        "he": "באנדהאווגאר וקאנה, הודו"
+      },
+      "start": "2027-03-26",
+      "end": "2027-04-03",
+      "cover": "tigers/photos/tiger.jpg",
+      "slug": "tigers-2027"
     }
   ]
 }
