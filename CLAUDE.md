@@ -115,7 +115,8 @@ commit finished work straight to `main`; there is no build step.
   (`spreadDays`). A park day can carry `spot: {lonlat, he, en}`: a marked, labelled place shown on that day only.
 - The Flights block never shows a photo beside it (even if the vault has one); keep it that way in new tours.
 - `iberian-lynx-2027/` (`lynx-2027`, 15–18.04.2027) is a copy of `iberian-lynx/` with its own code: dates moved, the
-  November season text (lynx cubs, deer rut, weather) rewritten for April, no personal entries yet (1.12.2026).
+  November season text (lynx cubs, deer rut, weather) rewritten for April, no personal entries yet (1.12.2026). Group size "To be confirmed" and no meeting time
+  (no 11:00, Time TBC) until monday has them; spring text checked against sources 1.12.2026.
 - A new expedition: copy an existing tour folder as the template, give it its own vault/maps/photos,
   add it to `tours.json` with its `slug`, then Matan connects it once in `/admin`.
 - Pages are Hebrew-first with English; check both and phone width before pushing.
