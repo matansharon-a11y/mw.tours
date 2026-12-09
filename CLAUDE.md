@@ -13,7 +13,10 @@ commit finished work straight to `main`; there is no build step.
   expedition code (PBKDF2 + AES-GCM); never try to read or guess codes, and never write a code into a file.
 - `assets/members.js`: loaded by every tour. Traveler name on the code screen, Supabase sync of lists and
   progress, group photo uploads on the Field and Stories cards (the + on each card; story shots are
-  `item_kind` 'story', `supabase-update-story-photos.txt`). When you change it, bump `?v=` in every tour page.
+  `item_kind` 'story', `supabase-update-story-photos.txt`). Others' shots show on the card's picture as a gold-edged label with their
+  thumbnails and who shared ("Photo from Matan" / "3 photos from the group"), glowing while new to you; a gold dot on the
+  Stories / Field tab (class `mwp-dot`, drawn with ::after: the page rewrites the tab's text) until you open them
+  (seen ids in `mw-tour-<slug>-shots-seen`, this device only). No separate photos row (user's choice, 10.12.2026). When you change it, bump `?v=` in every tour page.
   It also puts a name badge (`#mw-who`, initials + first name) in the top bar: tap it for the full name and
   "Not you? Sign out" (back to the name + code screen; the next person starts clean).
 - `admin/`: Matan's admin (Supabase login): connect an expedition once with its code, see the code, change it

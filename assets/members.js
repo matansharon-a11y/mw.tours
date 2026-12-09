@@ -43,12 +43,12 @@ const T = {
         many: 'יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.', nameHint: 'באותו קוד ושם תוכלו להיכנס מכל טלפון או מחשב.',
         photos: 'תמונות הקבוצה', add: 'הוספת תמונה', adding: 'מעלים…', none: 'עדיין אין תמונות. אולי שלכם תהיה הראשונה?', you: 'אתם',
         del: 'מחיקה', delQ: 'למחוק את התמונה?', close: 'סגירה', prev: 'הקודמת', next: 'הבאה', failed: 'ההעלאה לא הצליחה. נסו שוב כשיש קליטה.',
-        offline: 'אין חיבור כרגע. התמונות יופיעו כשתחזור הקליטה.', added: 'התמונה נוספה לקבוצה', yours: 'הצילום שלכם', others: 'צילומים של אחרים', othersN: n => n === 1 ? 'צילום 1' : `${n} צילומים`, replace: 'החלפה', replaced: 'הצילום שלכם הוחלף', codeChanged: 'קוד המסע השתנה. צאו והיכנסו שוב עם הקוד החדש.', asView: n => `צפייה בתור ${n} · קריאה בלבד`, asOwn: 'הטיסות האישיות', asGroup: 'טיסות הקבוצה: השם לא זוהה ברשימת הטיסות', asClose: 'סגירה', asLoading: 'טוענים את התצוגה של המטייל…', asSignIn: 'התחברו קודם לעמוד הניהול באותו דפדפן.', asMissing: 'המטייל הזה כבר לא במסע.', asFail: 'לא הצלחנו לטעון את התצוגה.', joinFirst: 'הוסיפו את השם שלכם כדי לראות ולשתף את תמונות הקבוצה.', whoTitle: 'מה השם שלכם?', whoText: 'כך הקבוצה תדע מי צילם. פעם אחת בלבד במכשיר הזה.', go: 'המשך', joined: 'מעולה! עכשיו לחצו על + כדי להוסיף תמונה.', notReady: 'שיתוף תמונות עוד לא הופעל במסע הזה.', tryLater: 'לא הצלחנו להתחבר. נסו שוב כשיש קליטה.', of: (a, b) => `${a} מתוך ${b}` },
+        offline: 'אין חיבור כרגע. התמונות יופיעו כשתחזור הקליטה.', added: 'התמונה נוספה לקבוצה', yours: 'הצילום שלכם', others: 'צילומים של אחרים', othersN: n => n === 1 ? 'צילום 1' : `${n} צילומים`, fromOne: n => `תמונה מ-${n}`, fromN: n => n === 1 ? 'תמונה 1 מהקבוצה' : `${n} תמונות מהקבוצה`, plusN: n => `עוד ${n} מהקבוצה`, replace: 'החלפה', replaced: 'הצילום שלכם הוחלף', codeChanged: 'קוד המסע השתנה. צאו והיכנסו שוב עם הקוד החדש.', asView: n => `צפייה בתור ${n} · קריאה בלבד`, asOwn: 'הטיסות האישיות', asGroup: 'טיסות הקבוצה: השם לא זוהה ברשימת הטיסות', asClose: 'סגירה', asLoading: 'טוענים את התצוגה של המטייל…', asSignIn: 'התחברו קודם לעמוד הניהול באותו דפדפן.', asMissing: 'המטייל הזה כבר לא במסע.', asFail: 'לא הצלחנו לטעון את התצוגה.', joinFirst: 'הוסיפו את השם שלכם כדי לראות ולשתף את תמונות הקבוצה.', whoTitle: 'מה השם שלכם?', whoText: 'כך הקבוצה תדע מי צילם. פעם אחת בלבד במכשיר הזה.', go: 'המשך', joined: 'מעולה! עכשיו לחצו על + כדי להוסיף תמונה.', notReady: 'שיתוף תמונות עוד לא הופעל במסע הזה.', tryLater: 'לא הצלחנו להתחבר. נסו שוב כשיש קליטה.', of: (a, b) => `${a} מתוך ${b}` },
   en: { signedIn: 'Signed in as', notYou: 'Not you? Sign out', whoIs: n => `Signed in as ${n}`, name: 'Name', namePh: 'Name', needName: 'Type your name.', notListed: "That name isn't on this expedition's traveler list. Try your first name, last name or full name.", ambiguous: 'More than one traveler has that name. Add your last name too.', again: 'Please enter your name and the code again.', needSignal: 'The first sign-in needs a connection. Try again when you have signal.', notOpen: 'This expedition isn’t open to travelers yet.', newCode: 'The expedition code has changed. Enter your name and the new code.', busy: 'Opening…', wrong: "That code doesn't match. Check it in the message and try again.",
         many: 'Too many tries. Please wait a few minutes.', nameHint: 'With the same code and name you can open it on any phone or computer.',
         photos: 'Group photos', add: 'Add photo', adding: 'Uploading…', none: 'No photos yet. Yours could be the first.', you: 'You',
         del: 'Delete', delQ: 'Delete this photo?', close: 'Close', prev: 'Previous', next: 'Next', failed: "The upload didn't work. Try again when you have signal.",
-        offline: "You're offline. Photos will appear when you have signal again.", added: 'Photo added for the group', yours: 'Your shot', others: 'Others’ shots', othersN: n => n === 1 ? '1 shot' : `${n} shots`, replace: 'Replace', replaced: 'Your shot was replaced', codeChanged: 'The expedition code has changed. Switch expedition and enter the new code.', asView: n => `Viewing as ${n} · read only`, asOwn: 'their own flights', asGroup: 'group flights: name not found among the personal flights', asClose: 'Close', asLoading: 'Loading the traveler’s view…', asSignIn: 'Sign in to the admin page in this browser first.', asMissing: 'This traveler is no longer on the expedition.', asFail: 'Couldn’t load the traveler’s view.', joinFirst: 'Add your name to see and share the group’s photos.', whoTitle: 'What’s your name?', whoText: 'So the group knows who took each photo. Only once on this device.', go: 'Continue', joined: 'You’re in. Now tap + to add a photo.', notReady: 'Photo sharing isn’t switched on for this expedition yet.', tryLater: 'Couldn’t connect. Please try again when you have signal.', of: (a, b) => `${a} of ${b}` },
+        offline: "You're offline. Photos will appear when you have signal again.", added: 'Photo added for the group', yours: 'Your shot', others: 'Others’ shots', othersN: n => n === 1 ? '1 shot' : `${n} shots`, fromOne: n => `Photo from ${n}`, fromN: n => n === 1 ? '1 photo from the group' : `${n} photos from the group`, plusN: n => `+${n} from the group`, replace: 'Replace', replaced: 'Your shot was replaced', codeChanged: 'The expedition code has changed. Switch expedition and enter the new code.', asView: n => `Viewing as ${n} · read only`, asOwn: 'their own flights', asGroup: 'group flights: name not found among the personal flights', asClose: 'Close', asLoading: 'Loading the traveler’s view…', asSignIn: 'Sign in to the admin page in this browser first.', asMissing: 'This traveler is no longer on the expedition.', asFail: 'Couldn’t load the traveler’s view.', joinFirst: 'Add your name to see and share the group’s photos.', whoTitle: 'What’s your name?', whoText: 'So the group knows who took each photo. Only once on this device.', go: 'Continue', joined: 'You’re in. Now tap + to add a photo.', notReady: 'Photo sharing isn’t switched on for this expedition yet.', tryLater: 'Couldn’t connect. Please try again when you have signal.', of: (a, b) => `${a} of ${b}` },
 };
 const W = () => T[(document.documentElement.lang || 'he').startsWith('en') ? 'en' : 'he'];
 
@@ -260,7 +260,7 @@ function watchRooms() {
   ROOMS.forEach(r => {
     const room = $(r); if (!room) return;
     new MutationObserver(() => { clearTimeout(decoT); decoT = setTimeout(() => decorate(false), 60); }).observe(room, { childList: true, subtree: true });
-    new MutationObserver(() => { if (!room.hidden) { decorate(false); loadPhotos(); } else live(); }).observe(room, { attributes: true, attributeFilter: ['hidden'] });
+    new MutationObserver(() => { if (!room.hidden) { decorate(false); loadPhotos(); } else { live(); newsUI(); } }).observe(room, { attributes: true, attributeFilter: ['hidden'] });
   });
 }
 const forItem = it => photos.filter(p => p.item_kind === it.kind && p.item_id === it.id);
@@ -324,11 +324,16 @@ function overlay(tile) {
   const mine = member && list.find(p => p.member_id === member.id);
   const yours = AS ? member.name.split(' ')[0] : w.yours;
   // the whole picture opens everyone's shots (with who took each); your own shot fills it, a + adds yours
-  const count = list.length ? `<span class="mwp-cnt">${esc(w.othersN(list.length))}</span>` : '';
+  // the others' shots as a clear label: their thumbnails and who shared (a glow while it's new to you)
+  const others = list.filter(p => !(member && p.member_id === member.id)), news = new Set(unseen().map(p => p.id));
+  const first = p => (whoOf(p) || '').split(' ')[0];
+  const label = mine ? (others.length ? w.plusN(others.length) : '') : others.length === 1 && first(others[0]) ? w.fromOne(first(others[0])) : others.length ? w.fromN(others.length) : '';
+  const th = others.slice(-3).reverse().map(p => `<i style="background-image:url('${esc(url(thumbOf(p.path)))}')"></i>`).join('');
+  const count = label ? `<span class="mwp-cnt${others.some(p => news.has(p.id)) ? ' new' : ''}">${th ? `<span class="mwp-th">${th}</span>` : ''}<b>${esc(label)}</b></span>` : '';
   let html = '';
   if (mine) {
     const big = url(mine.path); if (!big) wantFull.add(mine.path);
-    html = `<button type="button" class="mwp-mine" data-mwp-open aria-label="${esc(w.others)}" style="background-image:url('${esc(big || url(thumbOf(mine.path)))}')"><span class="mwp-you">${esc(yours)}</span>${list.length > 1 ? count : ''}</button>`;
+    html = `<button type="button" class="mwp-mine" data-mwp-open aria-label="${esc(w.others)}" style="background-image:url('${esc(big || url(thumbOf(mine.path)))}')"><span class="mwp-you">${esc(yours)}</span>${count}</button>`;
   } else if (list.length) {
     html = `<button type="button" class="mwp-open" data-mwp-open aria-label="${esc(w.others + ': ' + list.length)}">${count}</button>`;
   }
@@ -351,7 +356,30 @@ function decorate(refresh) {
     if (o.dataset.busy) return;
     o.innerHTML = overlay(tile);
   });
-  fetchFull();
+  fetchFull(); newsUI();
+}
+
+// ---------- new shots: a dot on the Stories / Field tab until you've seen them (opening a card's shots) ----------
+const SEEN = KEY + '-shots-seen';
+let seenIds = null;
+const seenSet = () => { if (!seenIds) { try { seenIds = new Set(JSON.parse(ls.get(SEEN) || '[]').map(String)); } catch (e) { seenIds = new Set(); } } return seenIds; };
+const roomOf = p => p.item_kind === 'story' ? 'stories' : 'field';
+const tileOf = p => document.getElementById((p.item_kind === 'story' ? 'st-' : p.item_kind === 'animal' ? 'fa-' : 'fx-') + p.item_id);
+function unseen(room) {
+  if (!(member || viewer) || AS) return [];
+  return photos.filter(p => !(member && p.member_id === member.id) && !seenSet().has(String(p.id)) && (!room || roomOf(p) === room));
+}
+function markSeen(list) {
+  if (!list.length) return;
+  list.forEach(p => seenSet().add(String(p.id)));
+  ls.set(SEEN, JSON.stringify([...seenIds].slice(-800)));
+  decorate(true);
+}
+function newsUI() {
+  ['stories', 'field'].forEach(r => {
+    const b = document.getElementById('t-' + r); if (!b) return;
+    b.classList.toggle('mwp-dot', unseen(r).some(p => tileOf(p)));
+  });
 }
 
 // make a phone photo light enough to send from the field: 1280 px long side, and a 320 px thumbnail
@@ -487,6 +515,7 @@ document.addEventListener('click', e => {
   else {
     // yours first, then the others, newest first
     const all = forItem(it).slice().reverse(), me = member && all.filter(p => p.member_id === member.id);
+    markSeen(unseen().filter(p => all.includes(p)));
     showShots(tile, me && me.length ? me.concat(all.filter(p => p.member_id !== member.id)) : all);
   }
 }, true);
@@ -533,7 +562,17 @@ const css = `
 @keyframes mwpSpin{to{transform:rotate(360deg)}}
 .mwp-mine{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:#26221D center/cover no-repeat;cursor:zoom-in}
 .mwp-open{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:none;cursor:zoom-in}
-.mwp-cnt{position:absolute;bottom:10px;inset-inline-end:10px;padding:4px 10px;border-radius:64px;background:rgba(10,9,8,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FEFBF1;font:700 12px/1.3 "MW Hebrew","MW Sans","Google Sans",sans-serif;white-space:nowrap}
+.mwp-cnt{position:absolute;bottom:10px;inset-inline-end:10px;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 20px);padding:4px;padding-inline-end:12px;border-radius:64px;border:1px solid rgba(244,175,86,.7);background:rgba(10,9,8,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FEFBF1;font:700 12.5px/1.3 "MW Hebrew","MW Sans","Google Sans",sans-serif;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.mwp-cnt b{overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.mwp-cnt:not(:has(.mwp-th)){padding-inline-start:12px}
+.mwp-th{display:inline-flex;flex:none}
+.mwp-th i{width:26px;height:26px;border-radius:50%;background:#26221D center/cover no-repeat;border:1.5px solid #0A0908}
+.mwp-th i+i{margin-inline-start:-10px}
+.mwp-cnt.new{border-color:#F4AF56;box-shadow:0 0 0 3px rgba(244,175,86,.3),0 6px 18px rgba(0,0,0,.4);animation:mwpGlow 2.4s ease-in-out infinite}
+@keyframes mwpGlow{50%{box-shadow:0 0 0 6px rgba(244,175,86,.12),0 6px 18px rgba(0,0,0,.4)}}
+#tabs button{position:relative}
+#tabs .mwp-dot::after{content:"";position:absolute;top:7px;inset-inline-end:calc(50% - 20px);width:9px;height:9px;border-radius:50%;background:#F4AF56;box-shadow:0 0 0 2px #0A0908;pointer-events:none}
+@media (min-width:900px){#tabs .mwp-dot::after{inset-inline-end:6px}}
 .mwp-mine .mwp-you{position:absolute;top:10px;inset-inline-start:10px;padding:3px 9px;border-radius:64px;background:rgba(10,9,8,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FEFBF1;font:600 11px/1.4 "MW Hebrew","MW Sans","Google Sans",sans-serif;white-space:nowrap}
 .mwp-ov.busy .mwp-mine{opacity:.5}
 .mwp-rep{min-height:38px;padding-inline:16px;border-radius:64px;border:1px solid rgba(244,175,86,.6);background:none;color:#F4AF56;font:700 13px "MW Hebrew","MW Sans","Google Sans",sans-serif;cursor:pointer}
