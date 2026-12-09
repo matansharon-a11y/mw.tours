@@ -120,6 +120,21 @@
       "end": "2027-04-03",
       "cover": "tigers/photos/tiger.jpg",
       "slug": "tigers-2027"
+    },
+    {
+      "path": "vietnam/",
+      "title": {
+        "en": "Vietnam Wildlife & Culture",
+        "he": "חיות בר ותרבות בווייטנאם"
+      },
+      "place": {
+        "en": "Vietnam",
+        "he": "וייטנאם"
+      },
+      "start": "2027-05-13",
+      "end": "2027-05-24",
+      "cover": "vietnam/photos/douc.jpg",
+      "slug": "vietnam-2027"
     }
   ]
 }

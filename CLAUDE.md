@@ -8,7 +8,7 @@ commit finished work straight to `main`; there is no build step.
 - `index.html`: landing page ("Which expedition are you joining?"), lists the tours from `tours.json`.
 - `tours.json`: one entry per expedition: `path` (folder), `slug` (the id inside that page's
   `<script id="vault">`), `title`/`place` in `en` and `he`, `start`/`end` (YYYY-MM-DD), `cover`.
-- `<tour>/index.html` (`manas-kaziranga/`, `iberian-lynx/`, `iberian-lynx-2027/`, `tigers/`, `pyrenees/`, `iceland/`, `ladakh/`, `kerkini/`): one expedition each, with its
+- `<tour>/index.html` (`manas-kaziranga/`, `iberian-lynx/`, `iberian-lynx-2027/`, `tigers/`, `pyrenees/`, `iceland/`, `ladakh/`, `kerkini/`, `vietnam/`): one expedition each, with its
   own `img/`, `map/`, `photos/`. The trip content is encrypted in `<script id="vault">` with the
   expedition code (PBKDF2 + AES-GCM); never try to read or guess codes, and never write a code into a file.
 - `assets/members.js`: loaded by every tour. Traveler name on the code screen, Supabase sync of lists and
@@ -121,6 +121,10 @@ commit finished work straight to `main`; there is no build step.
   Sentinel-2 map layers (delhi, region, bandhavgarh, kanha), OSM road Kings Lodge → Kanha Earth Lodge, a flight-style line
   Delhi ⇄ the parks (domestic airport not confirmed yet), one spot per safari day spread across each park (zones not known yet),
   stories fact-checked. Build files: the session's `tigers-map/build/` (build_geo.py, build_trip.py, stories.py).
+- `vietnam/` (`vietnam-2027`, Vietnam Wildlife & Culture, 13–24.5.2027, designed with Supreet Sahoo), built 10.12.2026 from the website,
+  its brochure PDF and monday: Sentinel-2 layers (south, Cat Tien, Da Nang/Son Tra, north, Van Long, Hanoi), OSRM roads, flight lines
+  SGN→DAD (17.5) and DAD→HAN (20.5), times/numbers TBC; hotels and nights 1–2 not known yet; Ma Da hides placed at the Dong Nai reserve HQ.
+  Stories fact-checked 10.12.2026. Build files: the session's `vietnam-map/build/`. The 2028 Vietnam tour is not built.
 - A new expedition: copy an existing tour folder as the template, give it its own vault/maps/photos,
   add it to `tours.json` with its `slug`, then Matan connects it once in `/admin`.
 - Pages are Hebrew-first with English; check both and phone width before pushing.
