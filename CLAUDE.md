@@ -54,7 +54,8 @@ commit finished work straight to `main`; there is no build step.
 - Last expedition day (`final`, set by `markLast` before the traveler's flights are added): a farewell line (`I.bye`, he/en)
   in place of its text in the day-by-day and on the map day card; that day shows no activities (no look-for, photo
   exercise or schedule). Same wording on every tour. The first expedition day has no tasks either (`markLast` empties
-  `look` and drops `exercise` on both days).
+  `look` and drops `exercise` on both days). A last day with `full: true` in the vault is a real field day: it keeps its text, schedule,
+  look-for and exercise, and shows no farewell (Kerkini day 4, the pelican shore session, 12.12.2026).
 - Phrases (`phrases.words`): a word with `as` (native script) shows that script in gold beside it; a word without `as`
   (Ladakhi, Latin only) shows the word itself in gold, one column (`.w.solo`), 18.11.2026.
 - Story kinds: wildlife, conservation, legend, culture, history, food, landscape, sky (the last two came with Iceland).
