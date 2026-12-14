@@ -139,4 +139,5 @@ commit finished work straight to `main`; there is no build step.
   scripts from the phone first (unversioned files refreshed quietly); group shots kept once seen; other Supabase calls always online.
 - `members.js` `keepOffline()`: once the expedition is open (and online), sends every map layer, photo, thumbnail and font the page uses,
   so the whole expedition opens later without signal. Bump `V` in sw-core.js to drop everything saved before.
-
+- Essentials starts with a "Share your photos" card on every tour (`ess-roll`, built in `renderInfo`, not in the vault): link to
+  roll.mw.photography, the shared photo dump, instead of WhatsApp; same sign-in as the tour page (same name and code). Hidden in the viewer. 14.12.2026.

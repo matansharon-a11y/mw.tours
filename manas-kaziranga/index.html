@@ -2513,6 +2513,10 @@ function renderInfo() {
   const P = T.phrases;
   const phr = P ? `<section class="ess" id="ess-phrases"><div class="bh"><span class="ring">${ic('chat')}</span><h3>${esc(P[lang].title)}</h3></div><p class="intro">${esc(P[lang].intro)}</p>
     <div class="phr">${P.words.map(w => `<div class="w${w.as ? '' : ' solo'}"><b dir="ltr">${esc(w.lat)}</b><span class="as" lang="as">${esc(w.as)}</span><span>${lang === 'he' ? `${esc(w.he[1])} · ${esc(w.he[0])}` : esc(w.en)}</span></div>`).join('')}</div></section>` : '';
+  // the shared photo dump (roll.mw.photography), same sign-in as this page; the same card on every tour
+  const R = lang === 'he' ? { t: 'שיתוף תמונות', i: 'את התמונות מהמסע מעלים לאלבום המשותף שלנו, במקום לשלוח אותן בוואטסאפ. כך כל התמונות של הקבוצה נשמרות במקום אחד.', s: 'נכנסים בדיוק כמו כאן: אותו שם ואותו קוד מסע.', a: 'לאלבום המשותף' }
+    : { t: 'Share your photos', i: 'Upload your photos from the trip to our shared photo dump, instead of sending them on WhatsApp. That way all the group’s photos are kept in one place.', s: 'You sign in exactly as you do here: the same name and the same expedition code.', a: 'Open the photo dump' };
+  const roll = `<section class="ess" id="ess-roll"><div class="bh"><span class="ring">${ic('camera')}</span><h3>${esc(R.t)}</h3></div><p class="intro">${esc(R.i)}</p><ul><li>${esc(R.s)}</li></ul><a class="go" href="https://roll.mw.photography/" target="_blank" rel="noopener">${esc(R.a)} ↗</a></section>`;
   const inst = `<section class="ess" id="ess-install"><div class="bh"><span class="ring">${ic('phone')}</span><h3>${esc(I.install.title)}</h3></div><ul>${I.install.text.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>`;
   $('#info').innerHTML = heroHTML('info', I.kicker, I.title, I.lede, qa) + `<div class="wrap">
     <div class="clocks" id="blk-time" style="--i:0"><div class="clock"><span>${esc(I.here)}</span><b id="clk-il">--:--</b></div><div class="clock"><span>${esc(I.there)}</span><b id="clk-as">--:--</b><small id="clk-diff"></small></div></div>
@@ -2522,7 +2526,7 @@ function renderInfo() {
     <section class="block" id="blk-stays" style="--i:4"><div class="bh"><span class="ring">${ic('bed')}</span><h3>${I.stays}</h3></div><div class="stays">${stays}</div></section>
     <section class="block" id="blk-weather" style="--i:5"><div class="bh"><span class="ring">${ic('sun')}</span><h3>${I.weather}</h3></div>
       <div class="wx">${weatherSVG(wx)}<p>${esc(wx[lang])}</p></div></section>
-    <div class="egrid" style="--i:6">${ess}${phr}${inViewer ? '' : inst}</div>
+    <div class="egrid" style="--i:6">${inViewer ? '' : roll}${ess}${phr}${inViewer ? '' : inst}</div>
     <p class="mapnote" style="--i:7">${esc(I.map)}: ${esc((GEO.credits || [GEO.credit, L.credit]).filter(Boolean).join(' · '))}</p>
   </div>`;
   renderClocks();
