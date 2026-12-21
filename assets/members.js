@@ -692,7 +692,9 @@ function boot() {
   decorate(false); setTimeout(() => decorate(false), 1500);
   new MutationObserver(relabel).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   whoBadge(); resume();
-  setTimeout(keepOffline, 8000); setTimeout(keepOffline, 40000);
+  // saving the expedition for offline waits for a quiet moment, so it never lands in the middle of the opening flight
+  const idle = f => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 5000 }) : setTimeout(f, 1));
+  setTimeout(() => idle(keepOffline), 14000); setTimeout(() => idle(keepOffline), 45000);
   addEventListener('online', () => setTimeout(keepOffline, 5000));
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

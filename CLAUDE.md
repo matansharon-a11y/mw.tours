@@ -141,3 +141,17 @@ commit finished work straight to `main`; there is no build step.
   so the whole expedition opens later without signal. Bump `V` in sw-core.js to drop everything saved before.
 - Essentials starts with a "Share your photos" card on every tour (`ess-roll`, built in `renderInfo`, not in the vault): link to
   roll.mw.photography, the shared photo dump, instead of WhatsApp; same sign-in as the tour page (same name and code). Hidden in the viewer. 14.12.2026.
+
+## Smooth and clean on phones (21.12.2026, on every tour)
+- Light mode (`body.lite`) is only for phones under 25 frames a second (median frame over 40 ms), and only for that visit
+  (`sessionStorage`); the old "forever" flag in `localStorage` is removed on load. In light mode the top and bottom bars are solid.
+- Frosted glass (backdrop blur) only on the top bar, the bottom tabs, the day card, the timeline and the pop-up; never on the
+  small round map buttons or the story filters (solid `rgba(10,9,8,.82)`).
+- While the camera flies by itself (`fly`, `flyOn`), the map picture is drawn wider and softer (`FLY_WIDE`), so it is redrawn
+  far less often on the way; it is redrawn sharp when the flight ends. A finger drag or pinch never gets the soft picture.
+- Names on the map step aside (`declutter`, class `cov`): a plain map name fades under a stop's tag, a story pin, a count,
+  the stories circle or the day's spot; an airport tag fades under a stop, the spot or the circle. Sizes are measured once at rest.
+- Hover looks sit inside `@media (hover:hover)`; buttons have a small press (`:active`); no tap highlight.
+- Story pins pop in with the Web Animations API (no forced re-measure); a route line that hasn't changed isn't rebuilt.
+- `members.js` saves the expedition for offline in an idle moment, 14 s after opening (not during the opening flight).
+- The change scripts: the session's `tools/polish_20261221.py` and `tools/polish_20261221_b.py`.
