@@ -105,6 +105,15 @@ commit finished work straight to `main`; there is no build step.
   Server side one browser = one traveler per expedition (`supabase-update-one-traveler-per-browser.txt`: trigger on
   member_devices), so a browser used for two names never saves into the other person's account.
 
+## The "?" tab ("עזרה" / "Help"), on every tour (Matan, 26.12.2026)
+- What the site is for and how to use it: before / in the field / every evening, exercise photos (the + on a Field card; "Shot" only
+  ticks), phone photos and videos to roll.mw.photography, steps and questions. All its words and styles are in `assets/guide.js`
+  (`window.MWGuide`, loaded before the page script); bump its `?v=` in every tour page when it changes. The page only calls it
+  (`renderHelp`, `helpNudge`); the example exercise is the tour's own first one with a photo. Not in the vault.
+- Before and during a trip, a small card on the map and a gold dot on the tab point there, until it is opened or closed once on that
+  device (`mw-tour-<slug>-help`); never after the trip, never in the admin's view-as. Direct link: `<tour>/#help` (works after sign-in).
+- "How do I add a photo?" pills: beside "Photo exercises" in Field, and on the "Share your photos" card in Essentials.
+
 ## Rules
 - Every expedition, now and future, has the same interface as Manas & Kaziranga (the reference): a UI change to
   one tour goes into all the others too (only the vault, the map data and the photos differ between them).
