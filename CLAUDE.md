@@ -107,7 +107,8 @@ commit finished work straight to `main`; there is no build step.
 
 ## The "?" tab ("עזרה" / "Help"), on every tour (Matan, 26.12.2026)
 - What the site is for and how to use it: before / in the field / every evening, exercise photos (the + on a Field card; "Shot" only
-  ticks), phone photos and videos to roll.mw.photography, steps and questions. All its words and styles are in `assets/guide.js`
+  ticks), Essentials (flights, ticking the lists, what saves by itself, calendar, home screen; `help-essentials`, with a "How it works"
+  pill at the top of Essentials), phone photos and videos to roll.mw.photography, steps and questions. All its words and styles are in `assets/guide.js`
   (`window.MWGuide`, loaded before the page script); bump its `?v=` in every tour page when it changes. The page only calls it
   (`renderHelp`, `helpNudge`); the example exercise is the tour's own first one with a photo. Not in the vault.
 - Before and during a trip, a small card on the map and a gold dot on the tab point there, until it is opened or closed once on that
