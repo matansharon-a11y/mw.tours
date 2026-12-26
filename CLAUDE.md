@@ -140,6 +140,9 @@ commit finished work straight to `main`; there is no build step.
   Stories fact-checked 10.12.2026. Build files: the session's `vietnam-map/build/`. The 2028 Vietnam tour is not built.
 - A new expedition: copy an existing tour folder as the template, give it its own vault/maps/photos,
   add it to `tours.json` with its `slug`, then Matan connects it once in `/admin`.
+- Every new expedition must have the "?" (Help) tab from day one (Matan, 26.12.2026): how to use the site, and that the Field tab holds
+  photo tasks the travelers carry out as part of the trip. It comes with the copied template (`assets/guide.js`, `renderHelp`); before
+  publishing, open `<tour>/#help` in Hebrew and English and check that the tour has its own photo exercises in Field (one is the example there).
 - Pages are Hebrew-first with English; check both and phone width before pushing.
 
 ## Offline (in the field without signal)
