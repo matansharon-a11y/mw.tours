@@ -1080,6 +1080,15 @@ let RAW = null;
 // unless the vault marks it `full` (a real field day, e.g. Kerkini's pelican morning): then it keeps its plan
 const markLast = t => { const F = t.days.reduce((a, d) => d.n < a.n ? d : a), L = t.days.reduce((a, d) => d.n > a.n ? d : a);
   [F, L].forEach(d => { if (d.full) return; d.look = []; delete d.exercise; }); if (!L.full) L.final = true; return t; };
+// Photos added after the vault was locked (no code needed): an optional <script id="covers" type="application/json"> on the page,
+// {"stories": {id: {photo, thumb, focus}}, "animals": {...}, "exercises": {...}}; it only fills items that have no photo yet.
+function withCovers(t) {
+  let c = null; try { const el = document.getElementById('covers'); c = el && JSON.parse(el.textContent); } catch (e) {}
+  if (!c || !t) return t;
+  const fill = (list, map) => { for (const it of list || []) { const p = map && map[it.id]; if (p && !it.photo) Object.assign(it, p); } };
+  fill(t.stories, c.stories); fill(t.field && t.field.animals, c.animals); fill(t.field && t.field.exercises, c.exercises);
+  return t;
+}
 const buildTrip = () => spreadDays(withTickets(markLast(personalize(structuredClone(RAW)))));
 // the traveler's own flights shape their days: a flight on a trip day is shown on that day, and a flight before the
 // first day or after the last one adds a day of its own, so the dates on the map follow their ticket
@@ -1187,7 +1196,7 @@ async function tryCode(code, quiet) {
   if (!norm(code)) { if (!quiet) err.textContent = L.gateEmpty; return false; }
   btn.disabled = true; btn.firstElementChild.textContent = L.gateBusy; err.textContent = '';
   try {
-    RAW = await decrypt(code); T = buildTrip();
+    RAW = withCovers(await decrypt(code)); T = buildTrip();
   } catch (e) {
     if (!quiet) { err.textContent = L.gateErr; form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); $('#code').select(); }
     btn.disabled = false; btn.firstElementChild.textContent = L.gateBtn;
