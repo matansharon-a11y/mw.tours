@@ -390,3 +390,19 @@ body[data-nx-tab=field] #nx-seg,body[data-nx-tab=stories] #nx-seg{display:flex}
   .nx #info .hero .qa::-webkit-scrollbar{display:none}
   .nx #info .hero .qa>*{flex:none}
 }
+
+/* ================= One background for every screen (28.12.2026; she asked why they differed) =================
+   Warm black flowing into night teal, the same on Today, Field, Stories, Essentials, Help and Leader. The Leader page is dark too now. */
+.nx #today,.nx #field,.nx #stories,.nx #info,.nx #help,.nx #leader,[dir=ltr].nx #stories,.nx[dir=ltr] #stories{background:linear-gradient(180deg,#0A0908 0,#0A0908 30%,#101716 62%,#0D252A 100%)}
+.nx #leader{color:#F4F4F4;--navy:#EBE7DE;--bark:#E4AA7C;--earth:#E4AA7C}
+.nx #leader.scroll::before{opacity:.07;filter:none}
+.nx #leader .lbl{color:#E4AA7C}
+.nx #leader .tt.ink{background:linear-gradient(79deg,rgba(235,231,222,.95) 20%,#BD6C33 105%);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:400}
+.nx #leader h3{color:transparent;background:linear-gradient(79deg,rgba(235,231,222,.95) 20%,#BD6C33 105%);-webkit-background-clip:text;background-clip:text}
+.nx #leader .lead,.nx #leader .lcard,.nx #leader .lcard.open{background:rgba(10,9,8,.42);border:1px solid rgba(228,170,124,.22);-webkit-backdrop-filter:none;backdrop-filter:none}
+.nx #leader .lead .role,.nx #leader .roles span,.nx #leader .lstory .by,.nx #leader .lhead small,.nx #leader .lgroup,.nx #leader .cline b{color:rgba(244,244,244,.72)}
+.nx #leader .bio p,.nx #leader .lstory p.t,.nx #leader .cline span{color:rgba(244,244,244,.9)}
+.nx #leader .cline,.nx #leader .bioband.has-story .lstory{border-color:rgba(228,170,124,.2)}
+.nx #leader .face .mono,.nx #leader .face .ini{background:#17110E;color:#EBE7DE}
+.nx #leader .btn:not(.wa){border-color:rgba(244,175,86,.75);color:#F4F4F4;background:none}
+.nx #leader .bioband .ph{box-shadow:0 24px 60px rgba(0,0,0,.45)}

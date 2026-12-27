@@ -134,7 +134,8 @@ commit finished work straight to `main`; there is no build step.
   line. The tabs are a dark glass pill with a thin copper line, the open tab a ring of light (the light bar was rejected 28.12.2026). The map follows it too: a fine amber route with a soft light, stops as dots
   the line passes through, names in pills, the chosen day as a ring of light.
   The older rooms follow it (28.12.2026): section headings thin in the gradient, card titles copper, outline buttons; a title on a
-  header photo stays light (paper to cream); the Leader room is the light one, with teal words.
+  header photo stays light (paper to cream). One background on every room, Leader included (warm black into night teal;
+  the per-room tints and the light Leader page were dropped 28.12.2026).
 - Flights block: one card per flight, departure-board style (CSS only, same `.fl` markup).
 - Packing lists (`.ess` with `.chk`): progress bar + "Hide packed" (`mw-tour-<slug>-nxhide`, this device only).
 - Field: each card shows its day(s) (`.nx-when`, opens that day on the map). "Seen" records the date in `fieldState.log[id] =
@@ -170,6 +171,10 @@ commit finished work straight to `main`; there is no build step.
   photo tasks the travelers carry out as part of the trip. It comes with the copied template (`assets/guide.js`, `renderHelp`); before
   publishing, open `<tour>/#help` in Hebrew and English and check that the tour has its own photo exercises in Field (one is the example there).
 - Pages are Hebrew-first with English; check both and phone width before pushing.
+
+- Photos added after a vault is locked: `<script id="covers" type="application/json">` on the tour page, `{stories|animals|exercises:
+  {id: {photo, thumb, focus}}}`; `withCovers` fills only items with no photo. Ladakh uses it for Matan's Thiksey and Shanti Stupa photos.
+- The 2027 layout went live 28.12.2026.
 
 ## Offline (in the field without signal)
 - Each tour folder has `sw.js` (one line: `importScripts('../assets/sw-core.js')`); the page registers it. A new tour needs its own `sw.js`.
