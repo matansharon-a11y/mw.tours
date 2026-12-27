@@ -115,7 +115,7 @@ window.MWGuide = (() => {
     return hero(w.kicker, w.title, w.lede) + `<div class="wrap">
       ${sec(1, w.when, `<div class="hcards">${w.cards.map(([i, t, p, to, l]) => `<article class="hcard"><span class="ring">${ic(i)}</span><h4>${t}</h4><p>${p}</p>${go(to, l)}</article>`).join('')}</div>`)}
       ${sec(2, w.s0, steps(w.s0l) + `<div class="hgo">${w.s0go.map(([to, l]) => go(to, l)).join('')}</div>`, 'help-essentials')}
-      ${sec(3, w.two, `<div class="htwo"><div><h4>${w.a.t}</h4><p>${w.a.p}</p>${tile}<ul>${li(w.a.tick(demo.shot))}</ul></div><div><h4>${w.b.t}</h4><p>${w.b.p}</p><ul>${li(w.b.many)}${li(w.b.wa)}</ul>${go(ROLL, w.b.go)}</div></div>`)}
+      ${sec(3, w.two, `<div class="htwo"><div><h4>${w.a.t}</h4><p>${w.a.p}</p>${tile}<ul>${li(w.a.tick(demo.shot))}</ul></div><div><h4>${w.b.t}</h4><p>${w.b.p}</p><a class="hroll" href="${ROLL}" target="_blank" rel="noopener" aria-label="${w.b.go}"><img src="../assets/roll-${lang === 'he' ? 'he' : 'en'}.jpg" alt="" loading="lazy"></a><ul>${li(w.b.many)}${li(w.b.wa)}</ul>${go(ROLL, w.b.go)}</div></div>`)}
       ${sec(4, w.s2, steps(w.s2l), 'help-album')}
       ${sec(5, w.faq, `<div class="hq">${w.q.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`)}
     </div>`;
