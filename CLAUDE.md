@@ -125,6 +125,10 @@ commit finished work straight to `main`; there is no build step.
   sunset countdown, stay, look-for, today's exercise, tomorrow, the traveler's own record; after = recap totals + record.
 - Map on phones: the day card and the day strip are one sheet at the foot of the map (swipe up/down = the card's chevron);
   story filters show their names. The floating back arrow shows on the map only. The opening flight plays on the first Map visit.
+- Brand look (brand kit December 2026 + the tour pages on mw-phototours.com), all in `next.css`: thin headings in the cream-to-copper
+  gradient, copper titles, amber only as light (lines, rings, bars; never text), icons in one ink, pills with a thin amber or copper
+  line, the floating light bar at the foot of the phone. The map follows it too: a fine amber route with a soft light, stops as dots
+  the line passes through, names in pills, the chosen day as a ring of light.
 - Flights block: one card per flight, departure-board style (CSS only, same `.fl` markup).
 - Packing lists (`.ess` with `.chk`): progress bar + "Hide packed" (`mw-tour-<slug>-nxhide`, this device only).
 - Field: each card shows its day(s) (`.nx-when`, opens that day on the map). "Seen" records the date in `fieldState.log[id] =
