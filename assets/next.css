@@ -182,3 +182,72 @@ body[data-nx-tab=field] #nx-seg,body[data-nx-tab=stories] #nx-seg{display:flex}
   #nx-seg{top:calc(var(--top) + 18px)}
 }
 @media (prefers-reduced-motion:reduce){.nx-ring circle.v,.nx-bar i{transition:none}}
+
+/* ================= Brand pass (27.12.2026): the look of mw-phototours.com tour pages and the December 2026 brand kit =================
+   Thin headings in a cream-to-copper gradient, copper titles, paper text, pills with a thin amber line, the route line with its dot,
+   and the site's floating light bar. Amber is light (lines, rings, bars), never text; icons are one ink. */
+.nx{--copper:#E4AA7C;--ember:#BD6C33;--ink:#F4F4F4;--line:rgba(228,170,124,.2);--card:rgba(10,9,8,.42);
+  --grad:linear-gradient(79deg,rgba(235,231,222,.95) 20%,#BD6C33 105%)}
+.nx #today{background:linear-gradient(180deg,#0A0908 0,#0A0908 34%,#131A19 66%,#0D252A 100%)}
+.nx-hero h1{font:400 34px/1.1 var(--sans);letter-spacing:0;background:linear-gradient(90deg,rgba(244,244,244,.78),#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+[dir=rtl] .nx-hero h1{background-image:linear-gradient(270deg,rgba(244,244,244,.78),#fff)}
+.nx-hi{color:var(--copper);opacity:1}
+.nx-dates{color:var(--ink);opacity:.86;font-size:16px}
+.nx-count b{font-weight:400;font-size:96px;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text}
+.nx-count span{font-weight:400;font-size:24px;color:var(--ink)}
+.nx-count small{color:var(--copper)}
+.nx-sec{gap:14px;margin-top:22px}
+.nx-sec>h3,[dir=rtl] .nx-sec>h3{justify-self:start;padding-inline:4px;font:400 26px/1.15 var(--sans);letter-spacing:0;text-transform:none;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nx-card h3{font:700 19px/1.25 var(--sans);color:var(--copper)}
+.nx-p,.nx-ready p,.nx-t small{color:rgba(244,244,244,.8)}
+.nx-p{font-size:16px;line-height:1.65}
+.nx-t b{color:var(--ink)}
+.nx-ic{border-color:rgba(244,175,86,.55);color:var(--cream)}
+.nx-light .ic,.nx-cd .ic,.nx-stay .ic,.nx-chip .ic,.nx-when .ic,.nx .fl .r .ic{color:var(--cream)}
+.nx-face{color:var(--cream)}
+.nx-stat b{font-weight:400;font-size:34px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nx-ring b{font-weight:400;font-size:22px}
+/* the day: a pill for its number, a copper title, and the route line with its dot beside the plan */
+.nx-dayhd{align-items:center;font-weight:400;letter-spacing:0;font-size:14px;color:rgba(244,244,244,.8)}
+.nx-dayhd>:first-child{display:inline-flex;align-items:center;min-height:30px;padding-inline:14px;border-radius:var(--pill);border:1px solid rgba(228,170,124,.55);color:var(--ink);font-weight:700}
+.nx-day h2,.nx-day.big h2{margin-top:14px;font:700 24px/1.2 var(--sans);color:var(--copper)}
+.nx-steps{position:relative;gap:14px;margin-top:18px;padding-inline-start:22px}
+.nx-steps::before{content:"";position:absolute;inset-block:6px;inset-inline-start:5px;width:1px;background:linear-gradient(180deg,var(--copper),rgba(228,170,124,.15))}
+.nx-steps li{position:relative;grid-template-columns:52px 1fr;color:var(--ink)}
+.nx-steps li::before{content:"";position:absolute;top:6px;inset-inline-start:-22px;width:11px;height:11px;border-radius:50%;background:#0A0908;border:1.5px solid var(--copper)}
+.nx-steps li:first-child::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px rgba(244,175,86,.18),0 0 14px rgba(244,175,86,.6)}
+.nx-steps time{color:var(--copper)}
+.nx-sub h4{font:700 17px/1.2 var(--sans);color:var(--copper)}
+.nx-light>div{background:linear-gradient(160deg,rgba(239,137,48,.2),rgba(147,86,32,.08));border-color:rgba(244,175,86,.4)}
+.nx-light b{font-weight:400;font-size:20px;color:var(--ink)}
+.nx .nx-btns .btn{border-color:var(--gold);color:var(--ink)}
+.nx-chip,.nx-ex,.nx-stat,.nx-round{background:rgba(10,9,8,.3)}
+.nx-chip.on,.nx-ex.on{border-color:var(--gold)}
+.nx-log p{color:var(--copper)}
+.nx-log blockquote{border-inline-start-color:var(--copper);color:var(--ink)}
+.nx-pk button[aria-pressed=true]{border-color:var(--gold)}
+.nx .fl .d b{color:var(--copper)}
+.nx .fl .r{font-weight:400;color:var(--ink)}
+.nx .fl .r span:first-child::after,.nx .fl .r span:last-child::after{border-top:1px solid rgba(228,170,124,.45)}
+.nx-sheet h3{font-weight:400;font-size:24px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* the bar at the foot of the phone: the site's floating light pill */
+@media (max-width:959px){
+  .nx{--bar:84px}
+  .nx .tabs{inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom));height:62px;padding:0 6px;border-radius:64px;background:rgba(250,250,248,.82);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);border:1px solid rgba(255,255,255,.7);border-top:1px solid rgba(255,255,255,.7);box-shadow:0 10px 30px rgba(4,26,33,.28),0 1px 2px rgba(4,26,33,.1)}
+  .nx body.lite .tabs{background:#F4F4F2}
+  .nx .journeying .tabs,.nx.journeying .tabs,.nx body.journeying .tabs{transform:translateY(180%)}
+  .nx .tabs button{color:rgba(8,67,85,.72);font-size:12px;font-weight:500;gap:3px;border-radius:64px;margin-block:5px}
+  .nx .tabs button .ic{width:22px;height:22px}
+  .nx .tabs button[aria-selected=true],.nx .tabs button.nx-on{color:#08202A;font-weight:700;background:rgba(8,67,85,.12)}
+  .nx .tabs button[aria-selected=true] .ic,.nx .tabs button.nx-on .ic{color:#084355;transform:none}
+  .nx .tabs button[aria-selected=true]::before,.nx .tabs button.nx-on::before{display:none}
+}
+@media (max-width:759px){
+  .nx .dock{bottom:0}
+  .nx .timeline{padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom) + 2px)}
+  .nx .daycard{background:rgba(10,9,8,.88);border-color:rgba(228,170,124,.28)}
+  .nx .daycard::before{background:rgba(228,170,124,.6)}
+  .nx .mfilter button{background:rgba(10,9,8,.72);border-color:rgba(228,170,124,.3);color:var(--ink)}
+  .nx .mfilter button[aria-pressed=true]{border-color:var(--gold);background:rgba(10,9,8,.86)}
+}
