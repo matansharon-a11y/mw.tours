@@ -129,7 +129,7 @@ commit finished work straight to `main`; there is no build step.
   story filters show their names. The floating back arrow shows on the map only. The opening flight plays on the first Map visit.
 - Brand look (brand kit December 2026 + the tour pages on mw-phototours.com), all in `next.css`: thin headings in the cream-to-copper
   gradient, copper titles, amber only as light (lines, rings, bars; never text), icons in one ink, pills with a thin amber or copper
-  line, the floating light bar at the foot of the phone. The map follows it too: a fine amber route with a soft light, stops as dots
+  line. The tabs are a dark glass pill with a thin copper line, the open tab a ring of light (the light bar was rejected 28.12.2026). The map follows it too: a fine amber route with a soft light, stops as dots
   the line passes through, names in pills, the chosen day as a ring of light.
   The older rooms follow it (28.12.2026): section headings thin in the gradient, card titles copper, outline buttons; a title on a
   header photo stays light (paper to cream); the Leader room is the light one, with teal words.
