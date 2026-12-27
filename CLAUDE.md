@@ -129,6 +129,8 @@ commit finished work straight to `main`; there is no build step.
   gradient, copper titles, amber only as light (lines, rings, bars; never text), icons in one ink, pills with a thin amber or copper
   line, the floating light bar at the foot of the phone. The map follows it too: a fine amber route with a soft light, stops as dots
   the line passes through, names in pills, the chosen day as a ring of light.
+  The older rooms follow it (28.12.2026): section headings thin in the gradient, card titles copper, outline buttons; a title on a
+  header photo stays light (paper to cream); the Leader room is the light one, with teal words.
 - Flights block: one card per flight, departure-board style (CSS only, same `.fl` markup).
 - Packing lists (`.ess` with `.chk`): progress bar + "Hide packed" (`mw-tour-<slug>-nxhide`, this device only).
 - Field: each card shows its day(s) (`.nx-when`, opens that day on the map). "Seen" records the date in `fieldState.log[id] =

@@ -306,3 +306,24 @@ body[data-nx-tab=field] #nx-seg,body[data-nx-tab=stories] #nx-seg{display:flex}
   .nx .daycard{background:rgba(10,9,8,.78);border-color:rgba(228,170,124,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:var(--r2);padding:22px 24px}
   .nx .timeline{background:rgba(10,9,8,.78);border-color:rgba(228,170,124,.3)}
 }
+
+/* ================= The older rooms in the same brand look (28.12.2026): Essentials, Field, Stories, Help, Leader ================= */
+.nx .room:not(#leader) .tt.silver{background:linear-gradient(79deg,rgba(235,231,222,.95) 20%,#BD6C33 105%);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:400}
+.nx .room:not(#leader) .tt.silver b{font-weight:700}
+.nx .room:not(#leader) .lbl{color:#E4AA7C}
+.nx #info .block .bh h3,.nx #info .ess h3,.nx #stories .place header h3,.nx #field .fhead h3,.nx #help .fhead h3{font-size:26px;line-height:1.2;font-weight:400;letter-spacing:0;background:linear-gradient(79deg,rgba(235,231,222,.95) 20%,#BD6C33 105%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nx #stories h4,.nx #field h4,.nx #help h4{color:#E4AA7C}
+.nx .room:not(#leader) .btn.small,.nx .room:not(#leader) .toggle{border:1px solid rgba(244,175,86,.75);background:none;color:#F4F4F4}
+.nx .room:not(#leader) .toggle[aria-pressed=true]{background:rgba(244,175,86,.14);box-shadow:0 0 12px rgba(244,175,86,.3)}
+.nx .room:not(#leader) .pill{border-color:rgba(228,170,124,.4)}
+.nx .room:not(#leader) .ftile,.nx #help .hcard,.nx #info .ess{border-color:rgba(228,170,124,.22);background-color:rgba(10,9,8,.42)}
+.nx #stories .chips button{border-color:rgba(228,170,124,.35);color:#F4F4F4}
+.nx #stories .chips button[aria-pressed=true]{border-color:#F4AF56;background:rgba(244,175,86,.12)}
+.nx #info .go{color:#E4AA7C}
+/* the leader's page is the light one (mist and sky): teal words, as the brand kit sets for light backgrounds */
+.nx #leader .lbl{color:#294C57}
+.nx #leader h3{font-weight:400;font-size:26px;color:#084355}
+.nx #leader .btn:not(.wa){border-color:rgba(8,67,85,.55);color:#084355}
+/* a title that sits on a header photo stays light (paper to cream), so it reads on any picture */
+.nx .room:not(#leader) .hero:has(figure) .tt.silver{background:linear-gradient(79deg,#F4F4F4 30%,#EBE7DE);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 6px rgba(10,9,8,.55))}
+.nx .room:not(#leader) .hero:has(figure) .lbl{color:#F4F4F4}
