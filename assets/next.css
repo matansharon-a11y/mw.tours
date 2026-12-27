@@ -378,3 +378,15 @@ body[data-nx-tab=field] #nx-seg,body[data-nx-tab=stories] #nx-seg{display:flex}
 }
 /* the arrow points where the panel will go: up to open, down to fold */
 @media (max-width:759px){.nx .daycard .cmore .ic{transform:rotate(-90deg)}.nx .daycard.full .cmore .ic{transform:rotate(90deg)}}
+
+/* ================= Last tidy before going live (28.12.2026) =================
+   The map's opening card: title, dates, countdown and Play only (stories and lists live on Today now).
+   The Essentials header: its shortcuts in one sliding row, not three wrapped ones. */
+.nx .daycard.intro .xtra,.nx .daycard.intro .lbl{display:none}
+@media (max-width:759px){
+  .nx .daycard.intro{padding-bottom:14px}
+  .nx .daycard.intro .tt{font-size:28px}
+  .nx #info .hero .qa{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent)}
+  .nx #info .hero .qa::-webkit-scrollbar{display:none}
+  .nx #info .hero .qa>*{flex:none}
+}
