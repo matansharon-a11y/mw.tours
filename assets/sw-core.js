@@ -4,7 +4,7 @@
  *  • Pictures, map layers, fonts and scripts: from the phone first, fetched once and kept.
  *  • Once a traveler has opened the expedition, members.js sends the list of everything the page uses (map layers,
  *    photos of every room, fonts) and it is all saved, so the whole expedition opens in the field without signal.
- *  • Group shots (Supabase storage): kept once seen. Everything else from Supabase always goes to the network.
+ *  • Supabase always goes to the network.
  *  Bump V to drop everything saved before (for example after renaming many files).
  */
 const V = 'mw-offline-1';
@@ -35,15 +35,12 @@ async function keep(urls) {
   }
 }
 
-const isShot = u => /\.supabase\.co$/.test(u.hostname) && /\/storage\/v1\/object\/(sign|public)\//.test(u.pathname);
 const timeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
-  // group shots: the same picture under a new signed link is still the same picture
-  if (isShot(u)) { e.respondWith(firstSaved(req, u.origin + u.pathname)); return; }
   if (u.origin !== location.origin) return;              // Supabase data, other sites: always the network
   // the page itself and the list of tours: fresh when possible, the saved copy without signal
   if (req.mode === 'navigate' || u.pathname.endsWith('/tours.json')) { e.respondWith(freshFirst(req)); return; }

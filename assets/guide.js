@@ -13,7 +13,7 @@ window.MWGuide = (() => {
       cards: [
         ['calendar', 'לפני המסע', 'מוסיפים את הטיסות, מסמנים מה כבר ארזתם וקוראים את תרגילי הצילום. כך מגיעים לשטח עם הציוד הנכון ועם רעיון מה לצלם.', 'info', 'לחשוב לדעת'],
         ['binoculars', 'בשטח', 'מצלמים את התרגילים. כל אחד מהם מתרגל עיקרון אחד של צילום, והם חלק מהלימוד במסע.', 'field', 'לתרגילים'],
-        ['camera', 'בכל ערב, חמש דקות', 'כשיש אינטרנט, מעלים תמונה אחת לתרגיל של היום, ואת התמונות והסרטונים מהטלפון לאלבום המסע.', ROLL, 'לאלבום המסע'],
+        ['camera', 'בכל ערב, חמש דקות', 'מסמנים את התרגיל שצילמתם היום, וכשיש אינטרנט מעלים את התמונות והסרטונים מהטלפון לאלבום המסע.', ROLL, 'לאלבום המסע'],
       ],
       s0: 'איך מתכוננים בלשונית "חשוב לדעת"', s0l: [
         ['מוסיפים את הטיסות', 'לוחצים על הפלוס שליד "הוספת טיסות", ממלאים מאיפה, לאן, תאריך ושעות, ולוחצים "שמירה". המסלול שלכם יופיע גם על המפה, ורק אתם ומתן רואים אותו. השתנה משהו? לוחצים על העיפרון שליד הטיסה.'],
@@ -24,14 +24,8 @@ window.MWGuide = (() => {
         ['שומרים את האתר במסך הבית', 'בתחתית "חשוב לדעת" מוסבר איך, באייפון ובאנדרואיד. אחרי הפתיחה הראשונה האתר עובד גם בלי קליטה.']],
       s0go: [['info:blk-flights', 'להוספת טיסות'], ['info:ess-camera', 'לרשימות הציוד']],
       two: 'שני מקומות לתמונות',
-      a: { t: 'תרגילים: בלשונית "בשטח"', p: 'תמונה אחת לכל תרגיל, הטובה ביותר שלכם.', plus: ['הפלוס בפינה', 'מעלה את התמונה. זה הכפתור החשוב.'], tick: s => [`"${s}"`, 'רק מסמן לכם וי. הוא לא מעלה תמונה.'], ex: 'תרגיל לדוגמה' },
+      a: { t: 'תרגילים: בלשונית "בשטח"', p: 'מצלמים כל תרגיל בשטח, ומסמנים אותו כשסיימתם.', tick: s => [`"${s}"`, 'מסמן שצילמתם את התרגיל, וכך רואים כמה כבר עשיתם.'], ex: 'תרגיל לדוגמה' },
       b: { t: 'כל השאר: באלבום המסע', p: 'תמונות וסרטונים מהטלפון: הדרך, האנשים, האוכל והרגעים שביניהם.', many: ['כמה שרוצים.', 'אפשר לבחור הרבה תמונות וסרטונים יחד.'], wa: ['במקום בוואטסאפ.', 'כך התמונות של כל הקבוצה נשמרות במקום אחד.'], go: 'לאלבום המסע' },
-      s1: 'איך מעלים תרגיל', s1l: [
-        ['קוראים את התרגיל לפני שיוצאים', 'כך יודעים מה לחפש.'],
-        ['מצלמים', 'כמה ניסיונות שצריך. התרגול הוא המטרה, לא תמונה מושלמת.'],
-        ['בוחרים את התמונה הטובה', 'צילמתם במצלמה? מעבירים קובץ JPG לטלפון, או נכנסים לאתר הזה מהמחשב.'],
-        ['לוחצים על הפלוס שעל התרגיל ובוחרים אותה', 'כשמופיע "התמונה נוספה לקבוצה", סיימתם. כל הקבוצה רואה איך כל אחד פתר את אותו תרגיל, וכך לומדים זה מזה.'],
-        ['השתפרתם? מחליפים', 'לוחצים על התמונה שלכם ואז על "החלפה". תמיד נשמרת אחת לכל תרגיל.']],
       s2: 'איך מעלים לאלבום המסע', s2l: [
         ['נכנסים לאלבום', 'מהכפתור כאן, או מהכרטיס "שיתוף תמונות" בלשונית "חשוב לדעת".'],
         ['בוחרים את המסע ומקלידים שם וקוד', 'אותו שם ואותו קוד של האתר הזה. האלבום באנגלית, אבל אפשר לחפש את המסע גם בעברית.'],
@@ -40,10 +34,9 @@ window.MWGuide = (() => {
       faq: 'שאלות שעולות בדרך', q: [
         ['אין קליטה', 'מצלמים כרגיל ומעלים כשחוזרים לאינטרנט. האתר הזה נפתח גם בלי קליטה, אחרי שנכנסתם אליו פעם אחת עם אינטרנט.'],
         ['הסרטון לא עולה', 'בודקים שהוא עד 60 שניות. אם הוא ארוך יותר, חותכים אותו בגלריה של הטלפון ומעלים שוב.'],
-        ['התמונה לא טובה מספיק', 'מעלים בכל זאת. תרגיל שלא הצליח מלמד את כל הקבוצה, ותמיד אפשר להחליף.'],
-        ['העליתי בטעות', 'בשטח: לוחצים על התמונה ואז על "מחיקה". באלבום: פותחים את התמונה ולוחצים <bdi>Delete</bdi>.'],
+        ['העליתי בטעות לאלבום', 'פותחים את התמונה באלבום ולוחצים <bdi>Delete</bdi>.'],
         ['לא מצליחים להיכנס לאלבום', 'מקלידים בדיוק את השם והקוד שאיתם נכנסתם לכאן. לא עובד? כתבו בקבוצת הוואטסאפ של המסע.']],
-      n: { t: 'לפני שיוצאים למסע', p: 'שתי דקות של קריאה: למה האתר הזה כאן, ואיך מעלים אליו תמונות ותרגילים.', go: 'איך זה עובד', x: 'סגירה' },
+      n: { t: 'לפני שיוצאים למסע', p: 'שתי דקות של קריאה: למה האתר הזה כאן, ואיך מתכוננים איתו למסע.', go: 'איך זה עובד', x: 'סגירה' },
     },
     en: {
       kicker: 'How it works', title: ['Why it’s here', 'and how to use it'],
@@ -52,7 +45,7 @@ window.MWGuide = (() => {
       cards: [
         ['calendar', 'Before the trip', 'Add your flights, tick off what you have packed and read the photo exercises. You arrive with the right gear and an idea of what to shoot.', 'info', 'Open Essentials'],
         ['binoculars', 'In the field', 'Shoot the exercises. Each one practises a single principle of photography, and they are part of what you learn on the trip.', 'field', 'See the exercises'],
-        ['camera', 'Every evening, five minutes', 'Once you’re online, add one photo for the day’s exercise, and put your phone photos and videos in the trip album.', ROLL, 'Open the album'],
+        ['camera', 'Every evening, five minutes', 'Tick off the exercise you shot today, and once you’re online put your phone photos and videos in the trip album.', ROLL, 'Open the album'],
       ],
       s0: 'Getting ready in Essentials', s0l: [
         ['Add your flights', 'Tap the + beside “Add flights”, fill in from, to, the date and the times, then tap Save. Your own route shows on the map too, and only you and Matan see it. Something changed? Tap the pencil beside the flight.'],
@@ -63,14 +56,8 @@ window.MWGuide = (() => {
         ['Keep the site on your home screen', 'The steps for iPhone and Android are at the bottom of Essentials. After the first visit the site works without signal too.']],
       s0go: [['info:blk-flights', 'Add my flights'], ['info:ess-camera', 'Open my lists']],
       two: 'Two places for photos',
-      a: { t: 'Exercises: the Field tab', p: 'One photo for each exercise, your best one.', plus: ['The + in the corner', 'uploads your photo. This is the one that matters.'], tick: s => [`“${s}”`, 'only ticks it off for you. It doesn’t upload anything.'], ex: 'An example exercise' },
+      a: { t: 'Exercises: the Field tab', p: 'Shoot each exercise in the field, and tick it off when you’re done.', tick: s => [`“${s}”`, 'marks the exercise as shot, so you can see how far along you are.'], ex: 'An example exercise' },
       b: { t: 'Everything else: the trip album', p: 'Photos and videos from your phone: the road, the people, the food and the moments in between.', many: ['As many as you like.', 'You can pick lots of photos and videos together.'], wa: ['Instead of WhatsApp.', 'The whole group’s photos are kept in one place.'], go: 'Open the album' },
-      s1: 'Adding an exercise photo', s1l: [
-        ['Read the exercise before heading out', 'You’ll know what to look for.'],
-        ['Shoot it', 'Take as many tries as you need. The point is the practice, not a perfect picture.'],
-        ['Choose your best one', 'Shot it on your camera? Move a JPG to your phone, or open this site on a computer.'],
-        ['Tap the + on the exercise and pick it', 'When you see “Photo added for the group”, you’re done. Everyone sees how each of you solved the same exercise, and you learn from one another.'],
-        ['Got a better one? Swap it', 'Tap your photo, then “Replace”. Each exercise keeps one photo from you.']],
       s2: 'Adding to the trip album', s2l: [
         ['Open the album', 'Use the button here, or the “Share your photos” card in Essentials.'],
         ['Choose the expedition, then type your name and code', 'The same name and code you use on this site.'],
@@ -79,10 +66,9 @@ window.MWGuide = (() => {
       faq: 'Questions along the way', q: [
         ['No signal', 'Keep shooting and upload when you’re back online. This site also opens without signal, once you’ve opened it online.'],
         ['The video won’t upload', 'Check that it’s 60 seconds or less. If it’s longer, trim it in your phone’s gallery and try again.'],
-        ['My photo isn’t good enough', 'Upload it anyway. An exercise that didn’t work teaches the whole group, and you can always replace it.'],
-        ['I uploaded the wrong one', 'In Field, tap the photo, then “Delete”. In the album, open the photo and tap Delete.'],
+        ['I uploaded the wrong one to the album', 'Open the photo in the album and tap Delete.'],
         ['I can’t sign in to the album', 'Type exactly the name and code you used here. Still stuck? Write in the trip’s WhatsApp group.']],
-      n: { t: 'Before you set off', p: 'A two-minute read: what this site is for, and how to add your photos and exercises.', go: 'How it works', x: 'Close' },
+      n: { t: 'Before you set off', p: 'A two-minute read: what this site is for, and how to get ready with it.', go: 'How it works', x: 'Close' },
     },
   };
   const css = `
@@ -125,14 +111,13 @@ window.MWGuide = (() => {
   // ic: the page's icon function; hero: its room header; demo: an exercise of this tour as {head, title, text, shot} (safe HTML)
   function html({ lang, ic, hero, demo }) {
     const w = W[lang] || W.en;
-    const tile = `<div class="ftile k-exercise hdemo" aria-label="${w.a.ex}">${demo.head}<span class="hplus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><h4>${demo.title}</h4><p>${demo.text}</p><div class="acts"><span class="toggle">${ic('tick')}<span>${demo.shot}</span></span></div></div>`;
+    const tile = `<div class="ftile k-exercise hdemo" aria-label="${w.a.ex}">${demo.head}<h4>${demo.title}</h4><p>${demo.text}</p><div class="acts"><span class="toggle">${ic('tick')}<span>${demo.shot}</span></span></div></div>`;
     return hero(w.kicker, w.title, w.lede) + `<div class="wrap">
       ${sec(1, w.when, `<div class="hcards">${w.cards.map(([i, t, p, to, l]) => `<article class="hcard"><span class="ring">${ic(i)}</span><h4>${t}</h4><p>${p}</p>${go(to, l)}</article>`).join('')}</div>`)}
       ${sec(2, w.s0, steps(w.s0l) + `<div class="hgo">${w.s0go.map(([to, l]) => go(to, l)).join('')}</div>`, 'help-essentials')}
-      ${sec(3, w.two, `<div class="htwo"><div><h4>${w.a.t}</h4><p>${w.a.p}</p>${tile}<ul>${li(w.a.plus)}${li(w.a.tick(demo.shot))}</ul></div><div><h4>${w.b.t}</h4><p>${w.b.p}</p><ul>${li(w.b.many)}${li(w.b.wa)}</ul>${go(ROLL, w.b.go)}</div></div>`)}
-      ${sec(4, w.s1, steps(w.s1l), 'help-exercise')}
-      ${sec(5, w.s2, steps(w.s2l), 'help-album')}
-      ${sec(6, w.faq, `<div class="hq">${w.q.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`)}
+      ${sec(3, w.two, `<div class="htwo"><div><h4>${w.a.t}</h4><p>${w.a.p}</p>${tile}<ul>${li(w.a.tick(demo.shot))}</ul></div><div><h4>${w.b.t}</h4><p>${w.b.p}</p><ul>${li(w.b.many)}${li(w.b.wa)}</ul>${go(ROLL, w.b.go)}</div></div>`)}
+      ${sec(4, w.s2, steps(w.s2l), 'help-album')}
+      ${sec(5, w.faq, `<div class="hq">${w.q.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`)}
     </div>`;
   }
   // the pointer to this tab, before and during the trip, until it is opened or closed once on this device

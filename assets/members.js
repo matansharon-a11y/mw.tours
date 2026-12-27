@@ -5,8 +5,6 @@
  *    same code + name opens it again with the traveler's lists and field progress restored.
  *  • Progress sync: the page keeps its lists in localStorage ("mw-tour-<slug>-check/-field/-seen");
  *    every change is saved to Supabase, and merged back on the next device.
- *  • Group photos on each "animal to look for" and "photo exercise": add your own, see everyone's in
- *    the expedition, delete your own.
  * If Supabase can't be reached (no signal in the park) or the expedition isn't connected yet, the page
  * simply works as before with its code.
  */
@@ -201,7 +199,7 @@ async function resume() {
         adopt(j.member_id, member && member.id === j.member_id);
         member = { id: j.member_id, name: j.name }; ls.set(ME, JSON.stringify(member)); viewer = true;
         if (applyState(j.state) || !gateOpen()) { await save(); return reopen(); }   // reopen with their lists and their own flights
-        save(); whoBadge(); decorate(true); loadPhotos(); return;
+        save(); whoBadge(); return;
       }
       const why = { name_not_listed: 'notListed', name_ambiguous: 'ambiguous', wrong_code: 'newCode', tour_not_ready: 'notOpen', too_many_attempts: 'many' };
       return relock(j ? why[j.error] || 'again' : 'again');
@@ -210,7 +208,7 @@ async function resume() {
       if (member) { member = null; ls.set(ME, 'null'); }
       whoBadge();
       await viewWithCode();                     // expedition not connected yet: the page works on this device only
-      decorate(true); if (viewer) loadPhotos(); return;
+      return;
     }
     const before = (member && member.name) || '';
     adopt(r.member_id, !!member && member.id === r.member_id);
@@ -220,12 +218,10 @@ async function resume() {
     if (key && codeNow !== key) { ls.set(KEY + '-code', key); if (gateOpen() || changed) return reopen(); }
     if (changed) return reopen();
     save(); whoBadge();
-    decorate(true); loadPhotos();
-  } catch (e) {
+      } catch (e) {
     // a registered traveler carries on offline; a browser that was never registered goes back to the name + code screen
     if (!member && navigator.onLine && ls.get(KEY + '-code')) return relock('again');
-    decorate(false);
-  }
+      }
 }
 // close the expedition on this browser and show the name + code screen (the traveler's lists stay on the device)
 function relock(why) {
@@ -246,279 +242,7 @@ async function viewWithCode() {
   } catch (e) {}
 }
 
-// ---------- shots on the Field and Stories cards: one per traveler per card ----------
-// Saving data: thumbnails (about 15 KB) on the cards, the full photo only when opened; signed links are kept
-// on the device for days so the browser's cache serves repeat views; live updates carry only the small row,
-// and only while the Field room is on screen.
-let photos = [], names = {}, decoT = 0, loaded = false;
-const thumbOf = p => p.replace(/\.jpg$/, '_t.jpg');
-const itemOf = el => ({ kind: el.id.startsWith('fa-') ? 'animal' : el.id.startsWith('st-') ? 'story' : 'exercise', id: el.id.slice(3) });
-// the rooms whose cards carry shots: Field (animals, exercises) and Stories
-const ROOMS = ['#field', '#stories'];
-// the page redraws these rooms (language, ticks, filters): put the shots back each time, load them when a room opens
-function watchRooms() {
-  ROOMS.forEach(r => {
-    const room = $(r); if (!room) return;
-    new MutationObserver(() => { clearTimeout(decoT); decoT = setTimeout(() => decorate(false), 60); }).observe(room, { childList: true, subtree: true });
-    new MutationObserver(() => { if (!room.hidden) { decorate(false); loadPhotos(); } else { live(); newsUI(); } }).observe(room, { attributes: true, attributeFilter: ['hidden'] });
-  });
-}
-const forItem = it => photos.filter(p => p.item_kind === it.kind && p.item_id === it.id);
-const whoOf = p => names[p.member_id] || p.members?.name || '';
-
-// signed links, remembered on this device: same link = the browser's cached copy, no new download
-const URLS_KEY = 'mw-photo-links', LINK_DAYS = 7;
-let links = {}; try { links = JSON.parse(ls.get(URLS_KEY) || '{}'); } catch (e) {}
-const fresh = p => links[p] && links[p][1] > Date.now() + 864e5;
-const url = p => (fresh(p) && links[p][0]) || '';
-async function sign(paths) {
-  const need = [...new Set(paths)].filter(p => !fresh(p));
-  for (let i = 0; i < need.length; i += 100) {
-    const { data } = await sb.storage.from(BUCKET).createSignedUrls(need.slice(i, i + 100), LINK_DAYS * 864e2);
-    (data || []).forEach(x => { if (x.signedUrl) links[x.path] = [x.signedUrl, Date.now() + LINK_DAYS * 864e5]; });
-  }
-  for (const k of Object.keys(links)) if (links[k][1] < Date.now()) delete links[k];   // keep the list small
-  ls.set(URLS_KEY, JSON.stringify(links));
-}
-
-async function loadPhotos() {
-  if (!(member || viewer) || !sb) return;
-  if (loaded) { live(); return; }
-  try {
-    const { data, error } = await sb.from('photos').select('id,item_kind,item_id,path,created_at,member_id,members(name)')
-      .eq('tour_slug', SLUG).order('created_at', { ascending: true });
-    if (error) throw error;
-    photos = data || []; photos.forEach(p => { if (p.members?.name) names[p.member_id] = p.members.name; });
-    loaded = true;
-    await sign(photos.map(p => thumbOf(p.path)));          // thumbnails only; full size when opened
-    decorate(true); live();
-  } catch (e) { loaded = false; }
-}
-
-// live updates while the Field or Stories room is on screen
-let chan = null;
-const fieldOn = () => document.visibilityState === 'visible' && ROOMS.some(r => { const f = $(r); return !!f && !f.hidden; });
-function live() {
-  const want = !!((member || viewer) && sb && loaded && fieldOn());
-  if (want && !chan) {
-    chan = sb.channel('photos-' + SLUG)
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'photos', filter: 'tour_slug=eq.' + SLUG }, async ({ new: row }) => {
-        if (!row || photos.some(p => p.id === row.id)) return;
-        if (!names[row.member_id]) { try { const { data } = await sb.from('members').select('id,name').eq('id', row.member_id).maybeSingle(); if (data) names[data.id] = data.name; } catch (e) {} }
-        photos.push(row); await sign([thumbOf(row.path)]); decorate(true);
-      })
-      .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'photos' }, ({ old }) => {
-        const n = photos.length; photos = photos.filter(p => p.id !== (old && old.id)); if (photos.length !== n) decorate(true);
-      })
-      .subscribe();
-  } else if (!want && chan) { sb.removeChannel(chan); chan = null; }
-}
-// back on screen after a while: pick up anything missed, then listen again
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && fieldOn() && loaded) { loaded = false; loadPhotos(); } else live();
-});
-
-// on each card's picture: your shot (or a + to add it), and the others' shots as a small stack
-function overlay(tile) {
-  const it = itemOf(tile), list = (member || viewer) ? forItem(it) : [], w = W();
-  const mine = member && list.find(p => p.member_id === member.id);
-  const yours = AS ? member.name.split(' ')[0] : w.yours;
-  // the whole picture opens everyone's shots (with who took each); your own shot fills it, a + adds yours
-  // the others' shots as a clear label: their thumbnails and who shared (a glow while it's new to you)
-  const others = list.filter(p => !(member && p.member_id === member.id)), news = new Set(unseen().map(p => p.id));
-  const first = p => (whoOf(p) || '').split(' ')[0];
-  const label = mine ? (others.length ? w.plusN(others.length) : '') : others.length === 1 && first(others[0]) ? w.fromOne(first(others[0])) : others.length ? w.fromN(others.length) : '';
-  const th = others.slice(-3).reverse().map(p => `<i style="background-image:url('${esc(url(thumbOf(p.path)))}')"></i>`).join('');
-  const count = label ? `<span class="mwp-cnt${others.some(p => news.has(p.id)) ? ' new' : ''}">${th ? `<span class="mwp-th">${th}</span>` : ''}<b>${esc(label)}</b></span>` : '';
-  let html = '';
-  if (mine) {
-    const big = url(mine.path); if (!big) wantFull.add(mine.path);
-    html = `<button type="button" class="mwp-mine" data-mwp-open aria-label="${esc(w.others)}" style="background-image:url('${esc(big || url(thumbOf(mine.path)))}')"><span class="mwp-you">${esc(yours)}</span>${count}</button>`;
-  } else if (list.length) {
-    html = `<button type="button" class="mwp-open" data-mwp-open aria-label="${esc(w.others + ': ' + list.length)}">${count}</button>`;
-  }
-  if (!mine && !AS) html += `<button type="button" class="mwp-plus" data-mwp-add aria-label="${esc(w.add)}" title="${esc(w.add)}"><svg viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></svg></button>`;
-  return html;
-}
-// your own shots at full size, fetched once and then served from the browser's cache
-const wantFull = new Set(); let fullT = 0;
-function fetchFull() {
-  if (!wantFull.size || !sb) return;
-  const need = [...wantFull]; wantFull.clear();
-  clearTimeout(fullT); fullT = setTimeout(async () => { try { await sign(need); decorate(true); } catch (e) {} }, 50);
-}
-function decorate(refresh) {
-  document.querySelectorAll('#field .ftile[id^="fa-"], #field .ftile[id^="fx-"], #stories .scard[id^="st-"]').forEach(tile => {
-    const pic = tile.querySelector(':scope > .ph, :scope > .noph'); if (!pic) return;
-    let o = pic.querySelector(':scope > .mwp-ov');
-    if (o && !refresh) return;
-    if (!o) { o = document.createElement('div'); o.className = 'mwp-ov'; pic.appendChild(o); }
-    if (o.dataset.busy) return;
-    o.innerHTML = overlay(tile);
-  });
-  fetchFull(); newsUI();
-}
-
-// ---------- new shots: a dot on the Stories / Field tab until you've seen them (opening a card's shots) ----------
-const SEEN = KEY + '-shots-seen';
-let seenIds = null;
-const seenSet = () => { if (!seenIds) { try { seenIds = new Set(JSON.parse(ls.get(SEEN) || '[]').map(String)); } catch (e) { seenIds = new Set(); } } return seenIds; };
-const roomOf = p => p.item_kind === 'story' ? 'stories' : 'field';
-const tileOf = p => document.getElementById((p.item_kind === 'story' ? 'st-' : p.item_kind === 'animal' ? 'fa-' : 'fx-') + p.item_id);
-function unseen(room) {
-  if (!(member || viewer) || AS) return [];
-  return photos.filter(p => !(member && p.member_id === member.id) && !seenSet().has(String(p.id)) && (!room || roomOf(p) === room));
-}
-function markSeen(list) {
-  if (!list.length) return;
-  list.forEach(p => seenSet().add(String(p.id)));
-  ls.set(SEEN, JSON.stringify([...seenIds].slice(-800)));
-  decorate(true);
-}
-function newsUI() {
-  ['stories', 'field'].forEach(r => {
-    const b = document.getElementById('t-' + r); if (!b) return;
-    b.classList.toggle('mwp-dot', unseen(r).some(p => tileOf(p)));
-  });
-}
-
-// make a phone photo light enough to send from the field: 1280 px long side, and a 320 px thumbnail
-async function shrink(file, max, q) {
-  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null);
-  const src = bmp || await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
-  const w = src.width, h = src.height, k = Math.min(1, max / Math.max(w, h));
-  const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
-  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
-  return new Promise(r => c.toBlob(r, 'image/jpeg', q));
-}
-let toastT = 0;
-function toast(t) {
-  let el = $('.mwp-toast'); if (!el) { el = document.createElement('div'); el.className = 'mwp-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
-  el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 3200);
-}
-async function removeShot(p) {
-  await sb.from('photos').delete().eq('id', p.id);
-  await sb.storage.from(BUCKET).remove([p.path, thumbOf(p.path)]);
-  photos = photos.filter(x => x.id !== p.id);
-}
-// one shot per traveler per card: a new one replaces the old
-async function upload(tile, file) {
-  const it = itemOf(tile), w = W(), b = tile.querySelector('.mwp-ov');
-  if (!navigator.onLine) return toast(w.offline);
-  b.dataset.busy = '1'; b.classList.add('busy');
-  try {
-    await session();
-    const [full, small] = await Promise.all([shrink(file, 1280, 0.8), shrink(file, 320, 0.7)]);
-    const path = `${SLUG}/${member.id}/${it.kind}-${it.id}-${Date.now()}.jpg`;
-    const opts = { contentType: 'image/jpeg', upsert: false, cacheControl: '31536000' };   // never changes: cache for a year
-    const up1 = await sb.storage.from(BUCKET).upload(path, full, opts);
-    if (up1.error) throw up1.error;
-    await sb.storage.from(BUCKET).upload(thumbOf(path), small, opts);
-    const old = forItem(it).find(p => p.member_id === member.id);
-    if (old) await removeShot(old);
-    const ins = await sb.from('photos').insert({ tour_slug: SLUG, member_id: member.id, item_kind: it.kind, item_id: it.id, path })
-      .select('id,item_kind,item_id,path,created_at,member_id').single();
-    if (ins.error) { await sb.storage.from(BUCKET).remove([path, thumbOf(path)]); throw ins.error; }
-    names[member.id] = member.name;
-    if (!photos.some(p => p.id === ins.data.id)) photos.push(ins.data);
-    await sign([thumbOf(path)]);
-    toast(old ? w.replaced : w.added);
-  } catch (e) { toast(w.failed); }
-  delete b.dataset.busy; b.classList.remove('busy');
-  decorate(true);
-}
-
-// full-screen viewer: your shot (replace / delete), or the others' shots one by one
-function showShots(tile, list) {
-  const title = tile.querySelector('h4')?.textContent || '';
-  if (!list.length) return;
-  let i = 0;
-  const v = document.createElement('div'); v.className = 'mwp-v'; v.dir = document.documentElement.dir || 'rtl';
-  v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true');
-  const draw = async () => {
-    const p = list[i], w = W(), isMine = !!member && p.member_id === member.id;
-    if (!url(p.path)) { try { await sign([p.path]); } catch (e) {} }   // full size only now
-    const when = new Date(p.created_at).toLocaleDateString(document.documentElement.lang || 'he', { day: 'numeric', month: 'short' });
-    v.innerHTML = `<figure><img src="${esc(url(p.path) || url(thumbOf(p.path)))}" alt="${esc(title)}"></figure>
-      <div class="mwp-bar"><div><b>${esc(isMine ? (AS ? member.name : w.you) : whoOf(p))}</b><small>${esc(title)} · ${esc(when)}${list.length > 1 ? ' · ' + esc(w.of(i + 1, list.length)) : ''}</small></div>
-      ${isMine && !AS ? `<button type="button" class="mwp-rep">${esc(w.replace)}</button><button type="button" class="mwp-del">${esc(w.del)}</button>` : ''}</div>
-      <button type="button" class="mwp-x" aria-label="${esc(w.close)}">×</button>
-      ${list.length > 1 ? `<button type="button" class="mwp-nav p" aria-label="${esc(w.prev)}">‹</button><button type="button" class="mwp-nav n" aria-label="${esc(w.next)}">›</button>` : ''}`;
-    v.querySelector('.mwp-x').onclick = close;
-    const step = d => { i = (i + d + list.length) % list.length; draw(); };
-    const rtl = v.dir === 'rtl';
-    v.querySelector('.mwp-nav.p')?.addEventListener('click', () => step(rtl ? 1 : -1));
-    v.querySelector('.mwp-nav.n')?.addEventListener('click', () => step(rtl ? -1 : 1));
-    v.querySelector('.mwp-rep')?.addEventListener('click', () => { close(); pickFor = tile; picker.click(); });
-    v.querySelector('.mwp-del')?.addEventListener('click', async () => {
-      if (!confirm(W().delQ)) return;
-      try { await removeShot(p); } catch (e) {}
-      close(); decorate(true);
-    });
-  };
-  const key = e => { if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') v.querySelector(e.key === 'ArrowLeft' ? '.mwp-nav.p' : '.mwp-nav.n')?.click(); };
-  function close() { v.remove(); removeEventListener('keydown', key); }
-  addEventListener('keydown', key);
-  v.addEventListener('click', e => { if (e.target === v || e.target.tagName === 'FIGURE') close(); });
-  document.body.appendChild(v); draw();
-}
-
-function askName() {
-  const w = W(), v = document.createElement('div');
-  v.className = 'mwp-ask'; v.dir = document.documentElement.dir || 'rtl';
-  v.innerHTML = `<form class="mwp-card" role="dialog" aria-modal="true" novalidate><button type="button" class="mwp-x" aria-label="${esc(w.close)}">×</button>
-    <h2>${esc(w.whoTitle)}</h2><p>${esc(w.whoText)}</p>
-    <input type="text" autocomplete="given-name" autocapitalize="words" spellcheck="false" placeholder="${esc(w.namePh)}" value="${esc(ls.get(NAME) || '')}">
-    <button type="submit" class="mwp-go">${esc(w.go)}</button><p class="mwp-msg" role="status"></p></form>`;
-  const f = v.querySelector('form'), inp = f.querySelector('input'), go = f.querySelector('.mwp-go'), msg = f.querySelector('.mwp-msg');
-  const close = () => v.remove();
-  v.querySelector('.mwp-x').onclick = close;
-  v.addEventListener('pointerdown', e => { if (e.target === v) close(); });
-  f.onsubmit = async e => {
-    e.preventDefault();
-    const name = inp.value.trim().replace(/\s+/g, ' ');
-    if (!name) { msg.textContent = w.needName; inp.focus(); return; }
-    go.disabled = true; go.textContent = w.busy;
-    try {
-      await timeout(session(), 9000);
-      const r = await timeout(rpc('join_tour', { p_slug: SLUG, p_code: ls.get(KEY + '-code') || '', p_name: name }), 9000);
-      if (r && r.error) { go.disabled = false; go.textContent = w.go; msg.textContent = r.error === 'tour_not_ready' ? w.notReady : r.error === 'too_many_attempts' ? w.many : r.error === 'wrong_code' ? w.codeChanged : r.error === 'name_not_listed' ? w.notListed : r.error === 'name_ambiguous' ? w.ambiguous : r.error === 'bad_name' ? w.needName : w.tryLater + ' (' + r.error + ')'; return; }
-      adopt(r.member_id, true);   // what they did here before joining is theirs
-      ls.set(NAME, name); member = { id: r.member_id, name: r.name }; ls.set(ME, JSON.stringify(member)); viewer = true;
-      names[member.id] = member.name;
-      close();
-      if (applyState(r.state)) { await save(); return reopen(); }   // their lists from another device: reload to show them
-      save(); whoBadge(); loaded = false; await loadPhotos(); decorate(true); toast(w.joined);
-    } catch (err) {
-      go.disabled = false; go.textContent = w.go;
-      // say what Supabase said, so a setup problem (e.g. anonymous sign-ins off) is easy to spot
-      const why = String((err && (err.message || err.error_description || err.code)) || err || '').slice(0, 140);
-      msg.textContent = !navigator.onLine ? w.tryLater : why ? w.tryLater + ' (' + why + ')' : w.tryLater;
-    }
-  };
-  document.body.appendChild(v); setTimeout(() => inp.focus(), 60);
-}
-
-const picker = document.createElement('input');
-picker.type = 'file'; picker.accept = 'image/*'; picker.hidden = true;
-let pickFor = null;
-picker.addEventListener('change', () => { const f = picker.files && picker.files[0]; if (f && pickFor) upload(pickFor, f); picker.value = ''; });
-
-document.addEventListener('click', e => {
-  const add = e.target.closest('[data-mwp-add]'), open = e.target.closest('[data-mwp-open]');
-  if (!add && !open) return;
-  const tile = e.target.closest('.ftile'); if (!tile) return;
-  e.preventDefault(); e.stopPropagation();
-  if (tile.querySelector('.mwp-ov')?.dataset.busy) return;
-  const it = itemOf(tile);
-  if (add) { if (!member) return askName(); pickFor = tile; picker.click(); }
-  else {
-    // yours first, then the others, newest first
-    const all = forItem(it).slice().reverse(), me = member && all.filter(p => p.member_id === member.id);
-    markSeen(unseen().filter(p => all.includes(p)));
-    showShots(tile, me && me.length ? me.concat(all.filter(p => p.member_id !== member.id)) : all);
-  }
-}, true);
+// Photo sharing on the cards was removed on 27.12.2026 (uploads, group shots, the gold dots).
 
 // ---------- look ----------
 const css = `
@@ -543,76 +267,18 @@ const css = `
 #gate .gate-form{margin-block-start:10px;gap:10px}
 .mw-hint{margin:-4px 0 0;font-size:13px;color:rgba(244,244,244,.5)}
 #field .ftile .noph,#stories .ftile .noph{aspect-ratio:16/10}
-.mwp-ask{position:fixed;inset:0;z-index:125;display:grid;place-items:center;padding:16px;background:rgba(5,5,4,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:mwpIn .25s ease}
-.mwp-card{position:relative;width:min(400px,100%);display:grid;gap:12px;padding:24px 20px 20px;border-radius:22px;background:linear-gradient(180deg,#123B35,#0C2925 45%,#0A0908);border:1px solid rgba(254,251,241,.16);box-shadow:0 30px 80px rgba(0,0,0,.6);color:#F4F4F4;font-family:"MW Hebrew","MW Sans","Google Sans",Arial,sans-serif;text-align:start}
-.mwp-card h2{margin:0;padding-inline-end:40px;font-size:21px;color:#FEFBF1}
-.mwp-card p{margin:0;font-size:14.5px;line-height:1.5;color:rgba(244,244,244,.75)}
-.mwp-card input{width:100%;height:50px;padding-inline:18px;border-radius:64px;border:1px solid rgba(254,251,241,.3);background:rgba(10,9,8,.45);color:#FEFBF1;font:600 16px "MW Hebrew","MW Sans","Google Sans",Arial,sans-serif}
-.mwp-card input:focus{outline:none;border-color:#F4AF56}
-.mwp-go{min-height:48px;border-radius:64px;border:1px solid #F4AF56;background:radial-gradient(130% 160% at 0 0,rgba(244,175,86,.24),transparent 46%);color:#F4F4F4;font:700 15px "MW Hebrew","MW Sans","Google Sans",Arial,sans-serif;cursor:pointer}
-.mwp-go:disabled{opacity:.55}
-.mwp-card .mwp-x{top:10px}
-.mwp-msg{min-height:1.3em;color:#F4AF56!important;font-size:14px!important}
-.mwp-ov{position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:inherit}
-.mwp-ov>*{pointer-events:auto}
-.mwp-plus{position:absolute;top:10px;inset-inline-end:10px;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(244,175,86,.75);background:rgba(10,9,8,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#F4AF56;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .25s,background-color .25s}
-.mwp-plus:hover{transform:scale(1.08);background:rgba(10,9,8,.8)}
-.mwp-plus svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.mwp-ov.busy .mwp-plus svg{animation:mwpSpin .9s linear infinite}
-@keyframes mwpSpin{to{transform:rotate(360deg)}}
-.mwp-mine{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:#26221D center/cover no-repeat;cursor:zoom-in}
-.mwp-open{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:none;cursor:zoom-in}
-.mwp-cnt{position:absolute;bottom:10px;inset-inline-end:10px;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 20px);padding:4px;padding-inline-end:12px;border-radius:64px;border:1px solid rgba(244,175,86,.7);background:rgba(10,9,8,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FEFBF1;font:700 12.5px/1.3 "MW Hebrew","MW Sans","Google Sans",sans-serif;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.mwp-cnt b{overflow:hidden;text-overflow:ellipsis;font-weight:700}
-.mwp-cnt:not(:has(.mwp-th)){padding-inline-start:12px}
-.mwp-th{display:inline-flex;flex:none}
-.mwp-th i{width:26px;height:26px;border-radius:50%;background:#26221D center/cover no-repeat;border:1.5px solid #0A0908}
-.mwp-th i+i{margin-inline-start:-10px}
-.mwp-cnt.new{border-color:#F4AF56;box-shadow:0 0 0 3px rgba(244,175,86,.3),0 6px 18px rgba(0,0,0,.4);animation:mwpGlow 2.4s ease-in-out infinite}
-@keyframes mwpGlow{50%{box-shadow:0 0 0 6px rgba(244,175,86,.12),0 6px 18px rgba(0,0,0,.4)}}
 #tabs button{position:relative}
-#tabs .mwp-dot::after{content:"";position:absolute;top:7px;inset-inline-end:calc(50% - 20px);width:9px;height:9px;border-radius:50%;background:#F4AF56;box-shadow:0 0 0 2px #0A0908;pointer-events:none}
-@media (min-width:900px){#tabs .mwp-dot::after{inset-inline-end:6px}}
-.mwp-mine .mwp-you{position:absolute;top:10px;inset-inline-start:10px;padding:3px 9px;border-radius:64px;background:rgba(10,9,8,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FEFBF1;font:600 11px/1.4 "MW Hebrew","MW Sans","Google Sans",sans-serif;white-space:nowrap}
-.mwp-ov.busy .mwp-mine{opacity:.5}
-.mwp-rep{min-height:38px;padding-inline:16px;border-radius:64px;border:1px solid rgba(244,175,86,.6);background:none;color:#F4AF56;font:700 13px "MW Hebrew","MW Sans","Google Sans",sans-serif;cursor:pointer}
 .mw-as{position:fixed;z-index:60;inset-inline:0;bottom:calc(84px + env(safe-area-inset-bottom));margin:0 auto;width:max-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:64px;background:rgba(10,9,8,.86);border:1px solid #F4AF56;color:#FEFBF1;font:600 13px/1.3 "MW Hebrew","MW Sans","Google Sans",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 [dir=rtl] .mw-as{padding:8px 16px 8px 8px}
 .mw-as.warn{border-color:#F08A7A}
 .mw-as a{flex:none;padding:6px 14px;border-radius:64px;background:#F4AF56;color:#0A0908;text-decoration:none;font-weight:700}
-.mwp{display:grid;gap:8px;margin-top:6px;padding-top:12px;border-top:1px solid rgba(254,251,241,.12)}
-.mwp-h{display:flex;align-items:center;gap:8px;font:600 11px/1 "MW Hebrew","MW Sans","Google Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E4AA7C}
-[dir=rtl] .mwp-h{font:600 13px/1 "MW Hebrew","MW Sans","Google Sans",sans-serif;letter-spacing:0}
-.mwp-h small{min-width:20px;height:20px;padding-inline:6px;border-radius:20px;display:grid;place-items:center;background:rgba(228,170,124,.16);color:#FEFBF1;font-size:11px;letter-spacing:0}
-.mwp-row{display:flex;flex-wrap:wrap;gap:6px}
-.mwp-t{width:52px;height:52px;padding:0;border-radius:12px;border:1px solid rgba(254,251,241,.18);background:#1A1714 center/cover no-repeat;cursor:pointer;color:#FEFBF1;font:700 13px "MW Hebrew","MW Sans","Google Sans",sans-serif;transition:transform .25s}
-.mwp-t:hover{transform:scale(1.05)}
-.mwp-t.more{background:rgba(254,251,241,.08)}
-.mwp-none{margin:0;font-size:13.5px;color:rgba(244,244,244,.5)}
-.mwp-add{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding-inline:14px;border-radius:64px;border:1px dashed rgba(244,175,86,.6);background:rgba(244,175,86,.06);color:#FEFBF1;font:700 13px "MW Hebrew","MW Sans","Google Sans",sans-serif;cursor:pointer}
-.mwp-add svg{width:16px;height:16px;fill:none;stroke:#F4AF56;stroke-width:1.6;stroke-linejoin:round}
-.mwp-v{position:fixed;inset:0;z-index:120;display:grid;grid-template-rows:minmax(0,1fr) auto;background:rgba(5,5,4,.94);animation:mwpIn .25s ease;color:#F4F4F4;font-family:"MW Hebrew","MW Sans","Google Sans",Arial,sans-serif}
-@keyframes mwpIn{from{opacity:0}}
-.mwp-v figure{margin:0;min-height:0;display:grid;place-items:center;padding:calc(56px + env(safe-area-inset-top)) 12px 8px}
-.mwp-v img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}
-.mwp-bar{display:flex;align-items:center;gap:12px;padding:14px 18px calc(18px + env(safe-area-inset-bottom))}
-.mwp-bar>div{flex:1;min-width:0;display:grid;gap:3px}
-.mwp-bar b{font-size:17px;color:#FEFBF1}
-.mwp-bar small{font-size:13.5px;color:rgba(244,244,244,.6)}
-.mwp-del{min-height:38px;padding-inline:16px;border-radius:64px;border:1px solid rgba(240,138,122,.6);background:none;color:#F7B2A6;font:700 13px "MW Hebrew","MW Sans","Google Sans",sans-serif;cursor:pointer}
-.mwp-x{position:absolute;top:calc(12px + env(safe-area-inset-top));inset-inline-end:12px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(254,251,241,.2);background:rgba(10,9,8,.6);color:#FEFBF1;font-size:22px;line-height:1;cursor:pointer}
-.mwp-nav{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:1px solid rgba(254,251,241,.2);background:rgba(10,9,8,.55);color:#FEFBF1;font-size:24px;line-height:1;cursor:pointer}
-.mwp-nav.p{left:10px}.mwp-nav.n{right:10px}
-.mwp-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:130;transform:translate(-50%,20px);opacity:0;padding:10px 16px;border-radius:64px;background:rgba(10,9,8,.92);border:1px solid rgba(254,251,241,.16);color:#FEFBF1;font:600 14px "MW Hebrew","MW Sans","Google Sans",sans-serif;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap}
-.mwp-toast.on{opacity:1;transform:translate(-50%,0)}
 `;
 
 // ---------- start ----------
 function relabel() {
   whoBadge();
   { const w = W(), l = $('#mw-name-l'), i = $('#mw-name'); if (l) l.textContent = w.name; if (i) i.placeholder = w.namePh; }
-  decorate(true);
-}
+  }
 // ---------- who is signed in on this browser: a name badge in the top bar, with a way out ----------
 function whoBadge() {
   const end = document.querySelector('.top .end'); if (!end || AS) return;
@@ -664,9 +330,7 @@ async function asView() {
       asBar(w.asView(member.name) + (p === 'yes' ? ' · ' + w.asOwn : p === 'no' ? ' · ' + w.asGroup : ''), p !== 'no'); };
     show(); new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-personal'] });
     if (changed && reopen()) return;                // the page reads the lists when it opens
-    watchRooms();
-    decorate(true); loadPhotos();
-  } catch (e) { asNone(w.asFail); }
+          } catch (e) { asNone(w.asFail); }
 }
 // ---------- offline: once the expedition is open, keep everything it uses on the phone (assets/sw-core.js) ----------
 // The map layers come from the page's map block; photos, thumbnails and icons from everything the rooms have drawn.
@@ -682,14 +346,12 @@ function keepOffline() {
 }
 function boot() {
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  document.body.appendChild(picker);
-  if (AS) return asView();
+    if (AS) return asView();
   mountGate();
   // the contour lines behind the code screen cover its whole height, also when it has to scroll
   const gate = $('#gate');
   if (gate) { const fit = () => gate.style.setProperty('--mw-gh', gate.scrollHeight + 'px'); fit(); addEventListener('resize', fit); setTimeout(fit, 800); }
-  watchRooms();
-  decorate(false); setTimeout(() => decorate(false), 1500);
+    
   new MutationObserver(relabel).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   whoBadge(); resume();
   // saving the expedition for offline waits for a quiet moment, so it never lands in the middle of the opening flight

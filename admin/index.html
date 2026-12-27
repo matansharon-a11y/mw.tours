@@ -64,11 +64,6 @@ td{padding:10px 8px 10px 0;border-bottom:1px solid rgba(254,251,241,.07);color:v
 td b{color:var(--paper);font-weight:700}
 .tbl{overflow-x:auto}
 @media (max-width:560px){.tbl th:nth-child(3),.tbl th:nth-child(4),.tbl td:nth-child(3),.tbl td:nth-child(4){display:none}}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
-.gal figure{position:relative;margin:0;border-radius:12px;overflow:hidden;background:#14120F;aspect-ratio:1}
-.gal img{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
-.gal figcaption{position:absolute;inset-inline:0;bottom:0;padding:18px 8px 6px;font-size:11.5px;line-height:1.3;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75))}
-.gal button{position:absolute;top:6px;inset-inline-end:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(10,9,8,.75);color:#F7B2A6;font-size:16px;line-height:1;cursor:pointer}
 .empty{color:var(--faint);font-size:14px;margin:0}
 textarea{width:100%;min-height:96px;padding:12px 16px;border-radius:14px;border:1px solid rgba(254,251,241,.28);background:rgba(10,9,8,.45);color:var(--paper);font:16px/1.5 var(--sans);resize:vertical}
 textarea:focus{outline:none;border-color:var(--gold)}
@@ -111,8 +106,6 @@ textarea:focus{outline:none;border-color:var(--gold)}
 .fl b{color:var(--paper);font-weight:600}
 .st{font:600 10.5px/1 var(--label);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 .st.in{color:var(--leaf)} .st.wait{color:var(--faint)} .st.extra{color:var(--amber)}
-.zoom{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(5,5,4,.92);cursor:zoom-out}
-.zoom img{max-width:100%;max-height:100%;border-radius:10px}
 </style>
 </head>
 <body>
@@ -136,7 +129,7 @@ textarea:focus{outline:none;border-color:var(--gold)}
 
   <div id="app" hidden style="display:grid;gap:22px">
     <div class="card setup" id="setup" hidden></div>
-    <p class="lede">Each expedition: its code, its travelers, and the photos they shared. Travelers join with their name + the code, on any phone or computer.</p>
+    <p class="lede">Each expedition: its code and its travelers. Travelers join with their name + the code, on any phone or computer.</p>
     <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
       <input id="q" type="search" placeholder="Search expeditions by name, place or month" aria-label="Search expeditions" autocomplete="off"></div>
     <div id="tours" style="display:grid;gap:22px"></div>
@@ -151,7 +144,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const norm = c => String(c || '').toUpperCase().replace(/[\s\-–_.]/g, '');
 const fmt = d => d ? new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '–';
 const sb = window.supabase.createClient(CFG.url, CFG.key, { auth: { persistSession: true, storageKey: 'mw-admin-session', detectSessionInUrl: false } });
-let list = [], urls = {}, openAdd = null, flightsBy = null;
+let list = [], openAdd = null, flightsBy = null;
 
 // check a code really opens an expedition page (same lock the pages use: PBKDF2-SHA256 → AES-GCM)
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -178,14 +171,7 @@ async function load() {
   const rank = { now: 0, soon: 1, past: 2 };
   list = (cfg.tours || []).filter(t => t.slug).map(t => ({ ...t, db: db[t.slug] || null, when: when(t) }))
     .sort((a, b) => rank[a.when] - rank[b.when] || (a.when === 'past' ? (b.start || '').localeCompare(a.start || '') : (a.start || '').localeCompare(b.start || '')));
-  const { data: ph } = await sb.from('photos').select('id,tour_slug,item_kind,item_id,path,created_at,members(name)').order('created_at', { ascending: false });
-  const photos = ph || [];
-  const need = photos.map(p => p.path.replace(/\.jpg$/, '_t.jpg')).concat(photos.map(p => p.path)).filter(p => !urls[p]);
-  for (let i = 0; i < need.length; i += 100) {
-    const { data: s } = await sb.storage.from('tour-photos').createSignedUrls(need.slice(i, i + 100), 3600 * 6);
-    (s || []).forEach(x => { if (x.signedUrl) urls[x.path] = x.signedUrl; });
-  }
-  render(photos);
+  render();
   checkSetup(ov.data || []);
 }
 
@@ -282,19 +268,17 @@ async function flightsPNG(t, btn) {
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }, 'image/png');
 }
-let lastPhotos = [];
 // a browser that has opened an expedition keeps its code (mw-tour-<slug>-code): offer it, so nothing has to be typed
 const saved = slug => { try { return localStorage.getItem('mw-tour-' + slug + '-code') || ''; } catch (e) { return ''; } };
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const hay = t => [t.title?.en, t.title?.he, t.place?.en, t.place?.he, t.slug, t.start, t.end,
   ...[t.start, t.end].filter(Boolean).map(d => MONTHS[+d.slice(5, 7) - 1] + ' ' + d.slice(0, 4))].join(' ').toLowerCase();
 const nice = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-function render(photos) {
-  if (photos) lastPhotos = photos; else photos = lastPhotos;
+function render() {
   const term = ($('#q').value || '').trim().toLowerCase();
   const shown = list.map((t, i) => [t, i]).filter(([t]) => !term || hay(t).includes(term));
   $('#tours').innerHTML = shown.map(([t, i]) => {
-    const d = t.db, ready = d && d.ready, mem = d ? d.members : [], trav = (d && d.travelers) || [], tp = photos.filter(p => p.tour_slug === t.slug);
+    const d = t.db, ready = d && d.ready, mem = d ? d.members : [], trav = (d && d.travelers) || [];
     // the list Matan added (with who joined), then anyone who joined without being on it
     const rows = trav.map(r => ({ name: r.name, t: r, m: mem.find(m => m.traveler_id === r.id) }))
       .concat(mem.filter(m => !m.traveler_id || !trav.some(r => r.id === m.traveler_id)).map(m => ({ name: m.name, m })));
@@ -320,19 +304,15 @@ function render(photos) {
 
       <div class="trh"><h3>Travelers · ${trav.length}</h3><span class="trb">${ready && flightsBy && rows.length ? '<button class="btn ghost small" type="button" data-flpng>Download flights (PNG)</button>' : ''}${ready ? `<button class="plus" type="button" data-plus aria-label="Add a traveler" title="Add a traveler"><svg viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></svg></button>` : ''}</span></div>
       ${ready ? `<form class="add" data-addform ${openAdd === t.slug ? '' : 'hidden'}><input data-names type="text" placeholder="Full name (English)" autocomplete="off" spellcheck="false" aria-label="Traveler's full name"><input data-other type="text" dir="auto" placeholder="Name in another language (optional)" autocomplete="off" spellcheck="false" aria-label="The same name in another language"><button class="btn small" type="submit">Add</button></form>` : ''}
-      ${rows.length ? `<div class="tbl"><table><thead><tr><th>Name</th><th>Status</th><th>Last active</th><th>Photos</th><th></th></tr></thead><tbody>
+      ${rows.length ? `<div class="tbl"><table><thead><tr><th>Name</th><th>Status</th><th>Last active</th><th></th></tr></thead><tbody>
         ${rows.map(x => `<tr><td><a class="who" href="../${esc(t.path)}?as=${esc(x.m ? x.m.id : x.t.id)}" target="_blank" rel="noopener" title="Open ${esc(x.name)}'s view">${esc(x.name)}</a>${flightsHTML(x.m)}${x.t && (x.t.other_names || []).length ? `<span class="alt"><bdi>${esc(x.t.other_names.join(' · '))}</bdi></span>` : ''}</td>
           <td><span class="st ${x.m ? (x.t ? 'in' : 'extra') : 'wait'}">${x.m ? (x.t ? 'Joined' : 'Not on list') : 'Not joined yet'}</span></td>
-          <td>${x.m ? fmt(x.m.last_seen) : '–'}</td><td>${x.m ? x.m.photos : '–'}</td>
+          <td>${x.m ? fmt(x.m.last_seen) : '–'}</td>
           <td class="mn"><button class="dots" type="button" data-menu aria-label="More for ${esc(x.name)}" title="More"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
             <div class="menu" hidden>${x.t ? `<button type="button" data-edit="${esc(x.t.id)}" data-name="${esc(x.name)}" data-cur="${esc((x.t.other_names || []).join(', '))}">Edit</button>` : ''}
             <button type="button" class="red" ${x.t ? `data-rmt="${esc(x.t.id)}"` : `data-rm="${esc(x.m.id)}"`} data-name="${esc(x.name)}">Remove</button></div></td></tr>`).join('')}
         </tbody></table></div>` : `<p class="empty">${ready ? 'No travelers yet. Only names on this list can join: tap + to add one.' : 'No travelers yet.'}</p>`}
 
-      <h3>Shared photos · ${tp.length}</h3>
-      ${tp.length ? `<div class="gal">${tp.map(p => `<figure><img loading="lazy" src="${esc(urls[p.path.replace(/\.jpg$/, '_t.jpg')] || urls[p.path] || '')}" data-full="${esc(urls[p.path] || '')}" alt="">
-          <figcaption>${esc(p.members?.name || '')} · ${esc(p.item_id.replace(/-/g, ' '))}</figcaption><button type="button" data-delph="${p.id}" data-path="${esc(p.path)}" aria-label="Delete photo">×</button></figure>`).join('')}</div>`
-        : '<p class="empty">No photos yet.</p>'}
     </section>`;
   }).join('') || `<p class="empty">${term ? 'No expedition matches that search.' : 'No expeditions in tours.json.'}</p>`;
 }
@@ -384,23 +364,15 @@ $('#tours').addEventListener('click', async e => {
   }
   if (btn.matches('[data-edit]')) { btn.closest('.menu').hidden = true; editTraveler(btn, msg); return; }
   if (btn.matches('[data-rmt]')) {
-    if (!confirm(`Remove ${btn.dataset.name} from this expedition's list? If they joined, their access, progress and photos go too.`)) return;
+    if (!confirm(`Remove ${btn.dataset.name} from this expedition's list? If they joined, their access and progress go too.`)) return;
     const { error } = await sb.rpc('admin_remove_traveler', { p_id: btn.dataset.rmt });
     if (error) return say(msg, 'Could not remove: ' + error.message, 'err');
     await load(); return;
   }
   if (btn.matches('[data-rm]')) {
-    if (!confirm(`Remove ${btn.dataset.name} from this expedition? Their progress and photos go too.`)) return;
+    if (!confirm(`Remove ${btn.dataset.name} from this expedition? Their progress goes too.`)) return;
     const { error } = await sb.rpc('admin_remove_member', { p_member: btn.dataset.rm });
     if (error) return say(msg, 'Could not remove: ' + error.message, 'err');
-    await load();
-  }
-  if (btn.matches('[data-delph]')) {
-    if (!confirm('Delete this photo for everyone?')) return;
-    const p = btn.dataset.path;
-    await sb.storage.from('tour-photos').remove([p, p.replace(/\.jpg$/, '_t.jpg')]);
-    const { error } = await sb.from('photos').delete().eq('id', +btn.dataset.delph);
-    if (error) return say(msg, 'Could not delete: ' + error.message, 'err');
     await load();
   }
 });
@@ -457,10 +429,6 @@ function editTraveler(btn, msg) {
     d.remove(); await load();
   };
 }
-$('#tours').addEventListener('click', e => {
-  const img = e.target.closest('.gal img'); if (!img || !img.dataset.full) return;
-  const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = `<img src="${esc(img.dataset.full)}" alt="">`; z.onclick = () => z.remove(); document.body.appendChild(z);
-});
 
 $('#login').addEventListener('submit', async e => {
   e.preventDefault();

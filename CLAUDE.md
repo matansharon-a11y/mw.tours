@@ -12,11 +12,9 @@ commit finished work straight to `main`; there is no build step.
   own `img/`, `map/`, `photos/`. The trip content is encrypted in `<script id="vault">` with the
   expedition code (PBKDF2 + AES-GCM); never try to read or guess codes, and never write a code into a file.
 - `assets/members.js`: loaded by every tour. Traveler name on the code screen, Supabase sync of lists and
-  progress, group photo uploads on the Field and Stories cards (the + on each card; story shots are
-  `item_kind` 'story', `supabase-update-story-photos.txt`). Others' shots show on the card's picture as a gold-edged label with their
-  thumbnails and who shared ("Photo from Matan" / "3 photos from the group"), glowing while new to you; a gold dot on the
-  Stories / Field tab (class `mwp-dot`, drawn with ::after: the page rewrites the tab's text) until you open them
-  (seen ids in `mw-tour-<slug>-shots-seen`, this device only). No separate photos row (user's choice, 10.12.2026). When you change it, bump `?v=` in every tour page.
+  progress. No photo uploading anywhere (removed 27.12.2026, the manager's decision: no + on cards, no group shots, no gold
+  dots, no "Shared photos" in the admin). Photos already uploaded stay in Supabase (`photos` table, `tour-photos` bucket);
+  never delete them without explicit approval. When you change it, bump `?v=` in every tour page.
   It also puts a name badge (`#mw-who`, initials + first name) in the top bar: tap it for the full name and
   "Not you? Sign out" (back to the name + code screen; the next person starts clean).
 - `admin/`: Matan's admin (Supabase login): connect an expedition once with its code, see the code, change it
@@ -25,8 +23,8 @@ commit finished work straight to `main`; there is no build step.
   add the traveler list (each with optional names in other languages, e.g. Hebrew; any of them signs in:
   `supabase-update-other-names.txt`, `tour_travelers.other_names`; each row has a ⋯ menu: Edit (name + other names,
   `admin_update_traveler`) and Remove; only a name on it can join: first, middle or last name, then the code; an empty
-  list means no one can join; the first sign-in needs a connection, there is no code-only way in),
-  shared photos. Tapping a traveler's name opens `<tour>/?as=<member or list id>` (also before they joined): that traveler's view,
+  list means no one can join; the first sign-in needs a connection, there is no code-only way in).
+  Tapping a traveler's name opens `<tour>/?as=<member or list id>` (also before they joined): that traveler's view,
   read only (`assets/viewas.js` keeps their lists in that tab so the admin's own are untouched).
 - `assets/`: favicon set (same as the MWP site), logo, contour image, `fonts.css` + `fonts/` (Heebo for Hebrew).
 - Type, on every page: English in Google Sans, Hebrew in Heebo, both kept in `assets/fonts/` (no Google Fonts).
@@ -106,14 +104,30 @@ commit finished work straight to `main`; there is no build step.
   member_devices), so a browser used for two names never saves into the other person's account.
 
 ## The "?" tab ("עזרה" / "Help"), on every tour (Matan, 26.12.2026)
-- What the site is for and how to use it: before / in the field / every evening, exercise photos (the + on a Field card; "Shot" only
-  ticks), Essentials (flights, ticking the lists, what saves by itself, calendar, home screen; `help-essentials`, with a "How it works"
+- What the site is for and how to use it: before / in the field / every evening, photo exercises ("Shot" ticks one off; nothing is
+  uploaded), Essentials (flights, ticking the lists, what saves by itself, calendar, home screen; `help-essentials`, with a "How it works"
   pill at the top of Essentials), phone photos and videos to roll.mw.photography, steps and questions. All its words and styles are in `assets/guide.js`
   (`window.MWGuide`, loaded before the page script); bump its `?v=` in every tour page when it changes. The page only calls it
   (`renderHelp`, `helpNudge`); the example exercise is the tour's own first one with a photo. Not in the vault.
 - Before and during a trip, a small card on the map and a gold dot on the tab point there, until it is opened or closed once on that
   device (`mw-tour-<slug>-help`); never after the trip, never in the admin's view-as. Direct link: `<tour>/#help` (works after sign-in).
-- "How do I add a photo?" pills: beside "Photo exercises" in Field, and on the "Share your photos" card in Essentials.
+- "How do I add a photo?" pill: only on the "Share your photos" card in Essentials (the album on roll.mw.photography).
+
+## The 2027 layout (27.12.2026), same on every tour
+- One shared layer on top of each page's own code: `assets/next.js` + `assets/next.css` (everything scoped under `html.nx`), fed by
+  `window.MWX`, a small set of the page's own functions and state exposed just before `// ---------- start ----------`.
+  Bump their `?v=` in every tour page when they change. A new tour copied from an existing folder has it all.
+- Four tabs: Today (`#today`, the opening tab), Map (`route`), Field, Essentials. Stories sits beside Field behind a switch
+  (`#nx-seg`, steps away while scrolling); Leader and Help open from Today. Their tab buttons still exist, hidden.
+- Today follows `tripState()`: before = countdown, "Ready for the trip" ring (flights added, each packing list, Help read),
+  first-day card, leader card; during = today's plan, golden-light times (the hour after sunrise, the hour before sunset),
+  sunset countdown, stay, look-for, today's exercise, tomorrow, the traveler's own record; after = recap totals + record.
+- Map on phones: the day card and the day strip are one sheet at the foot of the map (swipe up/down = the card's chevron);
+  story filters show their names. The floating back arrow shows on the map only. The opening flight plays on the first Map visit.
+- Flights block: one card per flight, departure-board style (CSS only, same `.fl` markup).
+- Packing lists (`.ess` with `.chk`): progress bar + "Hide packed" (`mw-tour-<slug>-nxhide`, this device only).
+- Field: each card shows its day(s) (`.nx-when`, opens that day on the map). "Seen" records the date in `fieldState.log[id] =
+  {d, n}`; `n` is the traveler's own note (160 characters). It is part of the `field` state, so it syncs with the account.
 
 ## Rules
 - Every expedition, now and future, has the same interface as Manas & Kaziranga (the reference): a UI change to

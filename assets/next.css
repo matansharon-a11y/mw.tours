@@ -1,0 +1,184 @@
+/* MW Photo Tours · the 2027 layout (27.12.2026). Loaded by every tour after its own styles; everything sits under html.nx.
+   One small scale for the new parts: type 13 / 15 / 17 / 22 / 30, corners 14 / 22 / pill, gaps 8 / 12 / 16 / 24. */
+.nx{--r1:14px;--r2:22px;--line:rgba(254,251,241,.12);--card:rgba(254,251,241,.045);--bar:68px}
+
+/* ---- four tabs ---- */
+.nx #tabs [data-tab=stories],.nx #tabs [data-tab=leader],.nx #tabs [data-tab=help]{display:none}
+.nx .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nx .tabs button{font-size:12.5px;font-weight:500;gap:6px;letter-spacing:.01em}
+.nx .tabs button .ic{width:23px;height:23px}
+.nx .tabs button.nx-on{color:var(--paper)}
+.nx .tabs button[aria-selected=true]::before,.nx .tabs button.nx-on::before{content:"";position:absolute;top:0;left:50%;width:28px;height:3px;border-radius:0 0 3px 3px;background:var(--gold);transform:translateX(-50%)}
+/* the floating way back is only for the map (back to the day-by-day you came from) */
+.nx body:not([data-nx-tab=route]) #back{display:none}
+
+/* Today already carries the countdown and the way to Help */
+.nx #hnudge{display:none}
+.nx body[data-nx-tab=today] #chip{display:none}
+/* ---- Field | Stories switch ---- */
+#nx-seg{position:fixed;z-index:24;top:calc(var(--top) + env(safe-area-inset-top) + 10px);left:50%;transform:translateX(-50%);display:none;padding:4px;gap:2px;border-radius:var(--pill);background:rgba(10,9,8,.82);border:1px solid var(--line)}
+body[data-nx-tab=field] #nx-seg,body[data-nx-tab=stories] #nx-seg{display:flex}
+#nx-seg button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding-inline:16px;border:0;border-radius:var(--pill);background:none;color:var(--muted);font:500 14px/1 var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#nx-seg button .ic{width:17px;height:17px}
+#nx-seg button[aria-selected=true]{background:var(--paper);color:#0A0908;font-weight:700}
+
+/* ---- Today ---- */
+.nx #today{padding:0 0 calc(var(--bar) + env(safe-area-inset-bottom) + 40px);background:var(--night)}
+.nx-hero{position:relative;min-height:340px;display:flex;align-items:flex-end;padding:calc(var(--top) + env(safe-area-inset-top) + 28px) 20px 26px;overflow:hidden}
+.nx-pic{position:absolute;inset:0;background-size:cover;background-color:#0C2925}
+.nx-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.72) 0,rgba(10,9,8,.5) 38%,rgba(10,9,8,.82) 78%,var(--night) 100%)}
+.nx-in{position:relative;width:100%;max-width:680px;margin-inline:auto}
+.nx-hi{margin:0 0 10px;font-size:15px;color:var(--cream);opacity:.92}
+.nx-hero h1{margin:0;font:400 30px/1.12 var(--sans);letter-spacing:-.01em;color:var(--paper)}
+.nx-hero h1 b{font-weight:700}
+.nx-dates{margin:8px 0 0;font-size:15px;color:var(--muted)}
+.nx-count{margin:0 0 14px;display:flex;align-items:flex-end;gap:12px;color:var(--paper)}
+.nx-count b{font:700 84px/.82 var(--sans);letter-spacing:-.04em;background:linear-gradient(180deg,var(--paper),var(--gold-soft));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nx-count span{display:grid;gap:3px;font:700 22px/1 var(--sans);padding-bottom:6px}
+.nx-count small{font:400 14px/1.2 var(--sans);color:var(--muted)}
+
+.nx-wrap{max-width:720px;margin-inline:auto;padding:4px 16px 0;display:grid;gap:16px}
+.nx-card{border-radius:var(--r2);background:var(--card);border:1px solid var(--line);padding:20px}
+.nx-card h3,.nx-sec>h3{margin:0;font:700 17px/1.25 var(--sans);color:var(--paper)}
+.nx-sec{display:grid;gap:12px;margin-top:8px}
+.nx-sec>h3{padding-inline:4px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-soft)}
+[dir=rtl] .nx-sec>h3{letter-spacing:.02em;font-size:14px}
+.nx-p{margin:10px 0 0;font-size:15px;line-height:1.6;color:var(--muted)}
+
+.nx-ready{display:flex;align-items:center;gap:18px}
+.nx-ready p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.nx-ring{position:relative;flex:none;width:72px;height:72px;display:grid;place-items:center}
+.nx-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.nx-ring circle{fill:none;stroke:rgba(254,251,241,.12);stroke-width:5}
+.nx-ring circle.v{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset .9s var(--ease)}
+.nx-ring b{font:700 20px/1 var(--sans);color:var(--paper)}.nx-ring small{font-size:12px;font-weight:500;opacity:.7}
+
+.nx-list{border-radius:var(--r2);background:var(--card);border:1px solid var(--line);overflow:hidden}
+.nx-row{width:100%;display:flex;align-items:center;gap:14px;min-height:68px;padding:12px 16px;border:0;border-top:1px solid var(--line);background:none;color:var(--paper);font:inherit;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .25s}
+.nx-row:first-child{border-top:0}
+.nx-row:active{background:rgba(254,251,241,.06)}
+.nx-ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(244,175,86,.5);color:var(--gold)}
+.nx-ic .ic{width:19px;height:19px}
+.nx-row.done .nx-ic{background:var(--gold);border-color:var(--gold);color:#0A0908}
+.nx-t{flex:1;min-width:0;display:grid;gap:3px}
+.nx-t b{font:700 16px/1.25 var(--sans)}
+.nx-t small{font-size:14px;line-height:1.35;color:var(--muted)}
+.nx-bar{display:block;height:4px;margin-top:6px;border-radius:4px;background:rgba(254,251,241,.1);overflow:hidden}
+.nx-bar i{display:block;height:100%;border-radius:4px;background:var(--gold);transition:width .7s var(--ease)}
+.nx-chev{flex:none;width:16px;height:16px;color:var(--faint)}
+[dir=rtl] .nx-chev{transform:scaleX(-1)}
+
+.nx-dayhd{display:flex;justify-content:space-between;gap:12px;font:700 13px/1 var(--sans);letter-spacing:.06em;color:var(--gold-soft)}
+.nx-day h2{margin:10px 0 0;font:700 22px/1.2 var(--sans);color:var(--paper)}
+.nx-day.big h2{font-size:26px}
+.nx-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.nx-steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.nx-steps li{display:grid;grid-template-columns:54px 1fr;gap:12px;font-size:15px;line-height:1.45;color:var(--off)}
+.nx-steps time{font-weight:700;color:var(--gold-soft);font-variant-numeric:tabular-nums}
+.nx-light{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.nx-light>div{border-radius:var(--r1);padding:14px;background:linear-gradient(160deg,rgba(244,175,86,.16),rgba(244,175,86,.04));border:1px solid rgba(244,175,86,.28);display:grid;gap:5px}
+.nx-light small{font-size:13px;color:var(--muted)}
+.nx-light b{font:700 17px/1.1 var(--sans);white-space:nowrap;color:var(--paper);font-variant-numeric:tabular-nums}
+.nx-light i{font-style:normal;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.nx-light .ic{width:15px;height:15px;color:var(--gold)}
+.nx-cd,.nx-stay{margin:14px 0 0;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--off)}
+.nx-cd .ic,.nx-stay .ic{flex:none;width:18px;height:18px;color:var(--gold)}
+.nx-stay span{display:grid;gap:2px}.nx-stay small{font-size:13px;color:var(--muted)}
+.nx-sub{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.nx-sub h4{margin:0 0 12px;font:700 15px/1.2 var(--sans);color:var(--paper)}
+.nx-chips{display:flex;flex-wrap:wrap;gap:8px}
+.nx-chip{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:4px 14px 4px 4px;border-radius:var(--pill);border:1px solid var(--line);background:rgba(254,251,241,.04);color:var(--paper);font:500 15px/1 var(--sans);cursor:pointer}
+[dir=rtl] .nx-chip{padding:4px 4px 4px 14px}
+.nx-chip.on{border-color:var(--gold)}.nx-chip .ic{width:15px;height:15px;color:var(--gold)}
+.nx-th{flex:none;width:36px;height:36px;border-radius:50%;background:#0C2925 center/cover}
+.nx-ex{width:100%;display:flex;align-items:center;gap:14px;padding:10px;border-radius:var(--r1);border:1px solid var(--line);background:rgba(254,251,241,.04);color:var(--paper);font:inherit;text-align:start;cursor:pointer}
+.nx-ex .nx-th{width:64px;height:64px;border-radius:12px}
+.nx-ex.on{border-color:var(--gold)}
+.nx-ex small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+.nx-who{flex:1;min-width:0;display:flex;align-items:center;gap:14px;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer;padding:0}
+.nx-lead{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--r2);background:var(--card);border:1px solid var(--line)}
+.nx-face{flex:none;width:56px;height:56px;border-radius:50%;background:#0C2925 center/cover;display:grid;place-items:center;font:700 18px/1 var(--sans);color:var(--gold);border:1px solid rgba(244,175,86,.5)}
+.nx-acts{display:flex;gap:8px}
+.nx-round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(254,251,241,.04);color:var(--paper);cursor:pointer;text-decoration:none}
+.nx-round .ic{width:19px;height:19px}
+.nx-round.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.nx-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.nx-stat{display:grid;gap:6px;padding:16px 10px;border-radius:var(--r1);border:1px solid var(--line);background:rgba(254,251,241,.04);color:var(--paper);font:inherit;text-align:center;cursor:pointer}
+.nx-stat b{font:700 28px/1 var(--sans);color:var(--gold)}.nx-stat small{font-size:15px;font-weight:500;color:var(--muted)}
+.nx-stat span{font-size:13px;line-height:1.3;color:var(--muted)}
+
+/* ---- Map on phones: the day card and the day strip are one sheet at the foot of the map ---- */
+@media (max-width:759px){
+  .nx .mfilter button:not([aria-pressed=true]){width:auto;padding-inline:12px}
+  .nx .mfilter button:not([aria-pressed=true]) em{display:inline}
+  .nx .mfilter button{height:38px;font-size:13.5px}
+  .nx .dock{inset-inline:0;bottom:calc(var(--bar) + env(safe-area-inset-bottom));gap:0}
+  .nx .daycard{width:100%;max-height:min(58vh,520px);border-radius:var(--r2) var(--r2) 0 0;border-width:1px 0 0;padding:26px 20px 16px;background:rgba(14,13,12,.9);box-shadow:0 -14px 40px rgba(0,0,0,.38)}
+  .nx .daycard::before{content:"";position:absolute;top:9px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:rgba(254,251,241,.28)}
+  .nx .daycard .ctl{top:18px}
+  .nx .timeline{width:100%;max-width:none;justify-content:center;border-radius:0;border-width:1px 0 0;background:rgba(14,13,12,.94);padding:8px 10px}
+  .nx .dock .credit{display:none}
+  .nx .daycard[hidden]+.timeline{border-radius:var(--r2) var(--r2) 0 0}
+}
+
+/* ---- Flights: a departure board, one card per flight ---- */
+.nx .flights{border-top:0;gap:10px}
+.nx .fl{grid-template-columns:1fr auto;grid-template-areas:"d no" "r r" "t t";gap:12px 14px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card)}
+.nx .fl .d{grid-area:d;display:flex;align-items:baseline;gap:8px}
+.nx .fl .d b{font-size:14px;font-weight:700;letter-spacing:.04em;color:var(--gold-soft)}.nx .fl .d small{font-size:13px;color:var(--muted)}
+.nx .fl .no{grid-area:no}
+.nx .fl .r{grid-area:r;justify-content:space-between;gap:14px;font-size:30px;font-weight:700;letter-spacing:.02em;line-height:1}
+.nx .fl .r .ic{flex:none;width:20px;height:20px;color:var(--gold)}
+.nx .fl .r span{position:relative}
+.nx .fl .r span:first-child{flex:1;display:flex;align-items:center;gap:14px}.nx .fl .r span:last-child{flex:1;display:flex;flex-direction:row-reverse;align-items:center;gap:14px}
+.nx .fl .r span:first-child::after,.nx .fl .r span:last-child::after{content:"";flex:1;border-top:1.5px dashed rgba(254,251,241,.22)}
+.nx .fl .t{grid-area:t;direction:ltr;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.nx .fl .t b{font-size:19px}.nx .fl .t small{font-size:19px;font-weight:700;color:var(--paper)}
+.nx .fl .t b.tbc{font-size:14px}
+.nx .fl .ar{display:none}
+.nx .fl.bye{grid-template-areas:"d b";grid-template-columns:auto 1fr}
+
+/* ---- Packing lists: progress, a calmer ticked state, hide what is packed ---- */
+.nx-pk{display:flex;align-items:center;gap:14px;margin:14px 0 6px}
+.nx-pk .nx-bar{flex:1;margin:0;height:6px}
+.nx-pk button{flex:none;min-height:36px;padding-inline:14px;border-radius:var(--pill);border:1px solid var(--line);background:none;color:var(--muted);font:500 13.5px/1 var(--sans);cursor:pointer}
+.nx-pk button[aria-pressed=true]{border-color:var(--gold);color:var(--paper)}
+.nx .ess .chk label{min-height:48px;align-items:center}
+.nx .ess .chk label:has(input:checked) span{color:var(--faint);text-decoration:line-through;text-decoration-color:rgba(254,251,241,.3)}
+.nx .ess.nx-hide .chk label:has(input:checked){display:none}
+.nx-alldone{margin:10px 0 0;font-size:15px;color:var(--gold-soft);display:none}
+.nx .ess.nx-full.nx-hide .nx-alldone{display:block}
+
+#nx-seg{transition:opacity .3s,transform .3s var(--ease)}
+#nx-seg.nx-away{opacity:0;transform:translate(-50%,-14px);pointer-events:none}
+/* ---- Field: the day a card belongs to, and the sightings log ---- */
+.nx-when{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding-inline:10px;margin-inline-start:auto;border-radius:var(--pill);border:1px solid var(--line);background:rgba(10,9,8,.5);color:var(--paper);font:500 13px/1 var(--sans);cursor:pointer}
+.nx-when .ic{width:14px;height:14px;color:var(--gold)}
+.nx-log{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:8px;justify-items:start}
+.nx-log p{margin:0;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--leaf)}
+.nx-log p .ic{width:15px;height:15px}
+.nx-log blockquote{margin:0;padding-inline-start:12px;border-inline-start:2px solid var(--gold);font-size:15px;line-height:1.5;color:var(--off)}
+.nx-log button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding-inline:12px;border-radius:var(--pill);border:1px solid var(--line);background:none;color:var(--muted);font:500 13.5px/1 var(--sans);cursor:pointer}
+.nx-log button .ic{width:14px;height:14px}
+.nx-sheet{position:fixed;inset:0;z-index:140;display:grid;align-items:end;background:rgba(0,0,0,.6);animation:nxfade .25s}
+.nx-sheet form{width:min(520px,100%);margin-inline:auto;padding:24px 20px calc(20px + env(safe-area-inset-bottom));border-radius:var(--r2) var(--r2) 0 0;background:#14110F;border:1px solid var(--line);border-bottom:0;display:grid;gap:14px;animation:nxup .35s var(--ease)}
+.nx-sheet h3{margin:0;font:700 19px/1.25 var(--sans);color:var(--paper)}
+.nx-sheet textarea{width:100%;padding:14px;border-radius:var(--r1);border:1px solid var(--line);background:rgba(254,251,241,.05);color:var(--paper);font:400 16px/1.5 var(--sans);resize:none}
+.nx-sheet textarea:focus{outline:0;border-color:var(--gold)}
+.nx-sheet .nx-btns{margin-top:0}.nx-del{margin-inline-start:auto;color:var(--muted)}
+.nx-empty{margin:0;padding-inline:4px}
+.nx-row .nx-th{width:44px;height:44px}
+.nx-row .nx-t small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@keyframes nxfade{from{opacity:0}}@keyframes nxup{from{transform:translateY(40px);opacity:0}}
+@media (min-width:760px){.nx-sheet{align-items:center}.nx-sheet form{border-radius:var(--r2);border-bottom:1px solid var(--line)}}
+
+@media (hover:hover){.nx-row:hover{background:rgba(254,251,241,.05)}.nx-round:hover,.nx-chip:hover,.nx-ex:hover,.nx-stat:hover{border-color:var(--gold)}}
+@media (min-width:960px){
+  .nx .tabs{display:flex}
+  .nx .tabs button[aria-selected=true]::before,.nx .tabs button.nx-on::before{top:auto;bottom:6px;border-radius:3px}
+  .nx-hero{min-height:420px;padding-inline:32px}.nx-hero h1{font-size:44px}.nx-count b{font-size:120px}
+  .nx-wrap{padding-inline:32px;gap:20px}
+  #nx-seg{top:calc(var(--top) + 18px)}
+}
+@media (prefers-reduced-motion:reduce){.nx-ring circle.v,.nx-bar i{transition:none}}

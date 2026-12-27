@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="icon" href="../assets/favicon.ico" sizes="32x32"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png"><script src="../assets/viewas.js?v=202610121229"></script><script src="../assets/guide.js?v=202612262030"></script><script src="../assets/members.js?v=202612211200" defer></script><script src="../assets/flights.js?v=202611181500" defer></script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="icon" href="../assets/favicon.ico" sizes="32x32"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png"><script src="../assets/viewas.js?v=202610121229"></script><script src="../assets/guide.js?v=202612272100"></script><link rel="stylesheet" href="../assets/next.css?v=202612272100"><script src="../assets/next.js?v=202612272100"></script><script src="../assets/members.js?v=202612272100" defer></script><script src="../assets/flights.js?v=202611181500" defer></script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>השונר האיברי</title>
 <link rel="preload" href="../assets/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css?v=202610111325">
@@ -879,6 +879,7 @@ body.lite #flowsvg .flow,body.lite .spot i::after,body.lite .mk.here .dot::befor
           <button class="btn small" type="button" id="jskip"></button>
         </div>
       </section>
+      <section class="room scroll" id="today" hidden aria-labelledby="t-today"></section>
       <section class="room scroll" id="stories" hidden aria-labelledby="t-stories"></section>
       <section class="room scroll" id="field" hidden aria-labelledby="t-field"></section>
       <section class="room scroll" id="info" hidden aria-labelledby="t-info"></section>
@@ -887,6 +888,7 @@ body.lite #flowsvg .flow,body.lite .spot i::after,body.lite .mk.here .dot::befor
     </main>
 
     <nav class="tabs" role="tablist" id="tabs">
+      <button role="tab" id="t-today" data-tab="today" aria-controls="today"><svg class="ic"><use href="#i-sun"/></svg><span></span></button>
       <button role="tab" id="t-route" data-tab="route" aria-controls="route"><svg class="ic"><use href="#i-route"/></svg><span></span></button>
       <button role="tab" id="t-stories" data-tab="stories" aria-controls="stories"><svg class="ic"><use href="#i-story"/></svg><span></span></button>
       <button role="tab" id="t-field" data-tab="field" aria-controls="field"><svg class="ic"><use href="#i-binoculars"/></svg><span></span></button>
@@ -943,7 +945,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // the calendar file and the home-screen tip are for the site only
 const inViewer = !!(window.claude && typeof window.claude.use === 'function');
 const PIN_PPD = 250;   // pixels per degree at which single pins replace the counts
-const ROOMS = ['route', 'stories', 'field', 'info', 'leader', 'help'];
+const ROOMS = ['today', 'route', 'stories', 'field', 'info', 'leader', 'help'];
 // the tour's areas (tour.json "groups"): story groups, colours on the timeline, names and day ranges
 let AREA = {}, GROUPS = [];
 const groupName = id => { const g = T.groups.find(x => x.id === id); return g ? g[lang] : ['', '']; };
@@ -953,7 +955,7 @@ const UI = {
     langBtn: 'EN', langLabel: 'Switch to English',
     gateLabel: 'קוד המסע', gateBtn: 'כניסה', gateBusy: 'פותחים…', gateNote: 'את הקוד שולח לכם מתן.', allTours: '› לכל המסעות', logout: 'מעבר למסע אחר',
     gateErr: 'הקוד לא תואם. בדקו אותו בהודעה ונסו שוב.', gateEmpty: 'הקלידו את קוד המסע.',
-    tabs: { route: 'מסלול', stories: 'סיפורים', field: 'בשטח', info: 'חשוב לדעת', leader: 'המדריך', help: 'עזרה' },
+    tabs: { today: 'היום', route: 'מפה', stories: 'סיפורים', field: 'בשטח', info: 'חשוב לדעת', leader: 'המדריך', help: 'עזרה' },
     play: 'הפעלת המסלול', pause: 'עצירה', all: 'כל הדרך', regionView: n => `מבט על ${n}`, opening: 'צפייה בפתיחה', skip: 'דלגו',
     toGo: n => n === 1 ? 'מחר ממריאים' : `עוד ${n} ימים להמראה`, hoursToGo: n => `עוד ${n} שעות להמראה`,
     toStart: n => n === 1 ? 'מחר יוצאים לדרך' : `עוד ${n} ימים למסע`, hoursToStart: n => `עוד ${n} שעות למסע`,
@@ -988,7 +990,7 @@ const UI = {
     langBtn: 'עב', langLabel: 'עברית',
     gateLabel: 'Expedition code', gateBtn: 'Enter', gateBusy: 'Opening…', gateNote: 'Matan sends you the code.', allTours: '‹ All expeditions', logout: 'Switch expedition',
     gateErr: "That code doesn't match. Check it in the message and try again.", gateEmpty: 'Type in your expedition code.',
-    tabs: { route: 'Route', stories: 'Stories', field: 'Field', info: 'Essentials', leader: 'Leader', help: 'Help' },
+    tabs: { today: 'Today', route: 'Map', stories: 'Stories', field: 'Field', info: 'Essentials', leader: 'Leader', help: 'Help' },
     play: 'Play the route', pause: 'Pause', all: 'The whole way', regionView: n => `${n} overview`, opening: 'Watch the opening', skip: 'Skip',
     toGo: n => n === 1 ? 'We fly tomorrow' : `${n} days to take-off`, hoursToGo: n => `${n} hours to take-off`,
     toStart: n => n === 1 ? 'We set off tomorrow' : `${n} days to go`, hoursToStart: n => `${n} hours to go`,
@@ -2168,7 +2170,7 @@ function renderAll() {
   [['#ctl-opening', L.opening], ['#ctl-all', L.all], ['#ctl-assam', L.regionView(T.region[lang])]].forEach(([s, t]) => { $(s).setAttribute('aria-label', t); $(s).title = t; });
   $('#credit').textContent = (GEO.credits || [GEO.credit, 'Terrain Tiles (AWS)', 'Natural Earth']).filter(Boolean).join(' · ');
   closePop();
-  renderChip(); renderTimeline(); renderCard(); renderStories(); renderField(); renderInfo(); renderLeader(); renderHelp(); renderFilter(); buildOverlay(); markStops(); render();
+  renderChip(); renderTimeline(); renderCard(); renderStories(); renderField(); renderInfo(); renderLeader(); renderHelp(); renderFilter(); buildOverlay(); markStops(); render(); if (window.MWNext) MWNext.render();
 }
 function renderChip() {
   const t = countText(true), chip = $('#chip');
@@ -2430,7 +2432,7 @@ function renderField() {
   const scroll = $('#field').scrollTop;
   $('#field').innerHTML = heroHTML('field', f.kicker, f.title, f.lede, `<p class="fnote" style="--i:3">${esc(f.note)}</p>`) + `<div class="wrap">
     <section class="fsec" style="--i:1"><div class="fhead"><h3>${esc(f.animals)}</h3>${prog(seenN, F.animals.length)}</div><div class="fgrid">${animals}</div></section>
-    <section class="fsec" style="--i:2"><div class="fhead"><h3>${esc(f.exercises)}</h3><button class="pill hlink" type="button" data-go="help:help-exercise">${ic('help')}<span>${esc(MWGuide.link(lang))}</span></button>${prog(shotN, F.exercises.length)}</div><div class="fgrid">${ex}</div></section>
+    <section class="fsec" style="--i:2"><div class="fhead"><h3>${esc(f.exercises)}</h3>${prog(shotN, F.exercises.length)}</div><div class="fgrid">${ex}</div></section>
   </div>`;
   $('#field').scrollTop = scroll;
 }
@@ -2560,7 +2562,7 @@ function renderInfo() {
   // a closing line instead of a flight (r.bye): the last word of the trip
   const myRows = flightRows(), flights = myRows.map(r => r.bye ? `<div class="fl bye"><span class="d">${esc(r.date || '')}</span><span class="b">${ic('plane')}${esc(tx(r.bye))}</span></div>` : `<div class="fl${r.pending ? ' pending' : ''}">
       <span class="d"><b>${esc(r.date)}</b>${r.iso ? `<small>${esc(new Date(r.iso + 'T12:00:00Z').toLocaleDateString(lang === 'he' ? 'he-IL' : 'en-GB', { weekday: 'short', timeZone: 'UTC' }))}</small>` : ''}</span>
-      <span class="t">${/^\d\d:\d\d$/.test(tx(r.time) || '') ? `<b>${esc(tx(r.time))}</b>${r.arrive ? `<small>${lang === 'he' ? '←' : '→'} ${esc(tx(r.arrive))}</small>` : ''}` : `<b class="tbc">${esc(tx(r.time) || I.tbc)}</b>`}</span>
+      <span class="t">${/^\d\d:\d\d$/.test(tx(r.time) || '') ? `<b>${esc(tx(r.time))}</b>${r.arrive ? `<small><i class="ar">${lang === 'he' ? '←' : '→'}</i> ${esc(tx(r.arrive))}</small>` : ''}` : `<b class="tbc">${esc(tx(r.time) || I.tbc)}</b>`}</span>
       <span class="r"><span>${esc(r.from)}</span>${ic('plane')}<span>${esc(r.to)}</span></span>
       <span class="no">${tx(r.flight) ? `<span class="fno">${val(r.flight)}</span>` : `<span class="fno tbc">${esc(I.flTbc)}</span>`}${r.own != null && canTicket() ? `<button class="fled" type="button" data-fledit="${r.own}" aria-label="${esc(I.ticketEdit)}" title="${esc(I.ticketEdit)}">${ic('pen')}</button>` : ''}</span></div>`).join('');
   const stays = T.stays.map(s => `<div class="stay"><span class="nt">${val(s.nights)}</span><b>${esc(s.name)}</b><span>${val(s.place)}</span><p>${val(s.text)}</p></div>`).join('');
@@ -2772,6 +2774,7 @@ function setTab(name, opts = {}) {
   if (name === 'route') backDay = INTRO;
   if (name === 'help' && !window.MW_AS) { store.set(KEY + '-help', '1'); helpNudge(); }
   renderBack();
+  if (window.MWNext) MWNext.tab(name);
   if (opts.hist !== false && (changed || !fromPop)) hist(changed && !fromPop && opts.push !== false, { tab: name });
 }
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { if (b.dataset.tab !== tab) { backDay = INTRO; backRoom = null; } setTab(b.dataset.tab); } });
@@ -2810,13 +2813,17 @@ function open(quiet) {
   settleLegs(-1); setView(fit(T.views.all));
   const st = tripState();
   const hash = location.hash.slice(1);
-  setTab(ROOMS.includes(hash) ? hash : 'route', { push: false });
+  setTab(ROOMS.includes(hash) ? hash : 'today', { push: false });
   if (st.k === 'during') goDay(st.n, false);
   else if (tab === 'route' && !store.get(KEY + '-seen') && !reduce) setTimeout(journey, quiet ? 300 : 700);
   setInterval(() => { renderChip(); if (tab === 'info') renderClocks(); }, 30e3);
   // on the site, keep the page, map and photos on the phone for the parks, where signal is thin
   try { if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
 }
+
+// what the shared 2027 layout (assets/next.js) may read and call
+window.MWX = { get T() { return T; }, get lang() { return lang; }, get L() { return L; }, get tab() { return tab; }, get checks() { return checks; }, get fieldState() { return fieldState; },
+  KEY, store, esc, ic, reduce, tripState, countText, sunTimes, sunCountdown, todayDate, dateLabel, flightRows, schedSteps, storyRead, goto, setTab, goDay, journey, saveField, renderField, localToday };
 
 // ---------- start ----------
 applyLang();
