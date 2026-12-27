@@ -346,3 +346,10 @@ body[data-nx-tab=field] #nx-seg,body[data-nx-tab=stories] #nx-seg{display:flex}
   .nx .tabs button .ic{width:19px;height:19px}
   @media (hover:hover){.nx .tabs button:not([aria-selected=true]):not(.nx-on):hover{color:#F4F4F4;background:rgba(235,231,222,.06)}}
 }
+
+/* the day strip keeps its own room above the floating tabs (they sit 10px up and are 62px high), with air between the two */
+@media (max-width:959px){
+  .nx .timeline{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+/* the page sets --bar on :root; this makes the phone value (the floating tabs' full height) win, so every room ends clear of them */
+@media (max-width:959px){html.nx{--bar:84px}}
