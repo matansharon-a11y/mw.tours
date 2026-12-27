@@ -126,6 +126,8 @@ commit finished work straight to `main`; there is no build step.
   first-day card, leader card; during = today's plan, golden-light times (the hour after sunrise, the hour before sunset),
   sunset countdown, stay, look-for, today's exercise, tomorrow, the traveler's own record; after = recap totals + record.
 - Map on phones: the day card and the day strip are one sheet at the foot of the map (swipe up/down = the card's chevron);
+  kept simple (28.12.2026, she asked for tidy): folded = date + title on one line and one arrow, then the day numbers alone
+  (no day pill, no close button, no side arrows, no dates under the numbers; the strip slides).
   story filters show their names. The floating back arrow shows on the map only. The opening flight plays on the first Map visit.
 - Brand look (brand kit December 2026 + the tour pages on mw-phototours.com), all in `next.css`: thin headings in the cream-to-copper
   gradient, copper titles, amber only as light (lines, rings, bars; never text), icons in one ink, pills with a thin amber or copper

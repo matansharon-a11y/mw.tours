@@ -353,3 +353,28 @@ body[data-nx-tab=field] #nx-seg,body[data-nx-tab=stories] #nx-seg{display:flex}
 }
 /* the page sets --bar on :root; this makes the phone value (the floating tabs' full height) win, so every room ends clear of them */
 @media (max-width:959px){html.nx{--bar:84px}}
+
+/* ================= A tidy foot of the map on phones (28.12.2026) =================
+   One calm panel: the day's date and title on one line with a single arrow, then the day numbers alone.
+   No second pill for the day (the lit number says it), no close button, no arrows (the strip slides), no dates under the numbers. */
+@media (max-width:759px){
+  .nx .daycard,.nx .timeline{background:rgba(10,9,8,.9)}
+  .nx .timeline{border-top:0;padding-top:2px;padding-inline:8px}
+  .nx .daycard[hidden]+.timeline{border-top:1px solid rgba(228,170,124,.28);padding-top:10px}
+  .nx .timeline .tl-nav{display:none}
+  .nx .tl-days{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);gap:4px}
+  .nx .tl-day{min-width:40px;height:40px;padding:0}
+  .nx .tl-day small{display:none}
+  .nx .tl-day::after{bottom:5px}
+  .nx .daycard:not(.intro) [data-cardclose]{display:none}
+  .nx .daycard.mini{padding:22px 20px 10px}
+  .nx .daycard.mini .dl{display:none}
+  .nx .daycard.mini .c{gap:2px}
+  .nx .daycard.mini .hd{min-height:0}
+  .nx .daycard.mini .dd{font-size:13px;color:#E4AA7C}
+  .nx .daycard.mini h3{font-size:19px;color:#F4F4F4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline-end:48px}
+  .nx .daycard.mini .ctl{top:20px}
+  .nx .daycard .ctl button{border:0;background:none}
+}
+/* the arrow points where the panel will go: up to open, down to fold */
+@media (max-width:759px){.nx .daycard .cmore .ic{transform:rotate(-90deg)}.nx .daycard.full .cmore .ic{transform:rotate(90deg)}}
