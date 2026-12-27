@@ -406,3 +406,17 @@ body[data-nx-tab=field] #nx-seg,body[data-nx-tab=stories] #nx-seg{display:flex}
 .nx #leader .face .mono,.nx #leader .face .ini{background:#17110E;color:#EBE7DE}
 .nx #leader .btn:not(.wa){border-color:rgba(244,175,86,.75);color:#F4F4F4;background:none}
 .nx #leader .bioband .ph{box-shadow:0 24px 60px rgba(0,0,0,.45)}
+
+/* ================= Help, "Two places for photos": two matching cards (28.12.2026; she found it untidy) =================
+   Same frame, same height; the example exercise sits flat inside its card with a wide, low photo; the notes are plain lines. */
+.nx #help .htwo{gap:16px;align-items:stretch}
+.nx #help .htwo>div{display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:var(--r2);border:1px solid rgba(228,170,124,.22);background:rgba(10,9,8,.42)}
+.nx #help .htwo p{color:rgba(244,244,244,.78)}
+.nx #help .htwo .hdemo{padding:0;border:0;background:none;border-radius:0;overflow:visible;gap:8px}
+.nx #help .htwo .hdemo .ph,.nx #help .htwo .hdemo .noph{aspect-ratio:21/9;border-radius:14px;overflow:hidden;margin:0 0 6px}
+.nx #help .htwo .hdemo h4{font-size:18px}
+.nx #help .htwo ul{gap:0}
+.nx #help .htwo li{padding:12px 0 0;margin-top:12px;border:0;border-top:1px solid rgba(228,170,124,.18);border-radius:0;color:rgba(244,244,244,.78)}
+.nx #help .htwo li:first-child{margin-top:0}
+.nx #help .htwo li b{color:#E4AA7C}
+.nx #help .htwo .btn{margin-top:auto;align-self:flex-start}
