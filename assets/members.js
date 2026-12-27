@@ -340,7 +340,7 @@ function keepOffline() {
   try { (JSON.parse($('#geo').textContent).images || []).forEach(i => add(i.src)); } catch (e) {}
   const html = document.documentElement.outerHTML;
   for (const m of html.matchAll(/(?:src|href|srcset|data-[\w-]+)="([^"\s]+?\.(?:jpe?g|webp|png|svg|woff2|css|js)(?:\?v=[\w.]+)?)"|url\(['"]?([^'")\s]+?\.(?:jpe?g|webp|png|svg|woff2))['"]?\)/g)) add(m[1] || m[2]);
-  ['../assets/fonts/heebo-hebrew.woff2', '../assets/fonts/google-sans-latin.woff2', '../assets/fonts/google-sans-latin-ext.woff2',
+  ['../assets/fonts/google-sans-hebrew-400.ttf', '../assets/fonts/google-sans-hebrew-700.ttf', '../assets/fonts/google-sans-latin.woff2', '../assets/fonts/google-sans-latin-ext.woff2',
    '../assets/airports.js?v=1', 'sw.js'].forEach(add);
   navigator.serviceWorker.ready.then(reg => reg.active && reg.active.postMessage({ type: 'mw-keep', urls: [...urls] })).catch(() => {});
 }

@@ -26,9 +26,10 @@ commit finished work straight to `main`; there is no build step.
   list means no one can join; the first sign-in needs a connection, there is no code-only way in).
   Tapping a traveler's name opens `<tour>/?as=<member or list id>` (also before they joined): that traveler's view,
   read only (`assets/viewas.js` keeps their lists in that tab so the admin's own are untouched).
-- `assets/`: favicon set (same as the MWP site), logo, contour image, `fonts.css` + `fonts/` (Heebo for Hebrew).
-- Type, on every page: English in Google Sans, Hebrew in Heebo, both kept in `assets/fonts/` (no Google Fonts).
-  Font stacks start "MW Hebrew" (Heebo, Hebrew letters only), "MW Sans" (Google Sans). No other fonts.
+- `assets/`: favicon set (same as the MWP site), logo, contour image, `fonts.css` + `fonts/`.
+- Type, on every page: one font, Google Sans, in Hebrew and English (brand kit, December 2026; changed from Heebo 27.12.2026),
+  kept in `assets/fonts/` (no Google Fonts). Font stacks start "MW Hebrew" (the brand kit's Google Sans Regular + Bold,
+  Hebrew letters only), "MW Sans" (Google Sans web files). No other fonts.
 - Supabase project `uiydebfzuxnxjqcnrylv`. Setup and updates are plain `.txt` files (not `.sql`).
 
 ## Every expedition gets the same features (fill them in the vault when making a new one)
