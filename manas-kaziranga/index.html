@@ -2692,7 +2692,7 @@ function leaderCards(list) {
       p.instagram ? `<a class="btn" href="${esc(p.instagram)}" target="_blank" rel="noopener">${ic('ig')}<span>${esc(l.ig)}</span></a>` : '',
       p.facebook ? `<a class="btn" href="${esc(p.facebook)}" target="_blank" rel="noopener">${ic('fb')}<span>${esc(l.fb)}</span></a>` : '',
       p.web ? `<a class="btn" href="${esc(p.web)}" target="_blank" rel="noopener">${ic('globe')}<span>${esc(l.web)}</span></a>` : ''].join('');
-    const lines = cline(l.phone, p.phone) + cline(l.mail, p.email);
+    const lines = cline(l.phone, p.phone) + cline(l.mail, mailNow(p.email));
     return `<div class="lcard"><button class="lhead" type="button" data-lcard aria-expanded="false"><span class="face">${faceOf(p)}</span><span><b class="nm">${esc(p.name[lang])}</b><small>${esc(p.role[lang])}</small></span>${ic('next')}</button>
       <div class="lpanel"><div><div class="lin">
         ${p.roles && p.roles.length ? `<div class="roles">${p.roles.map(r => `<div><b>${esc(r[lang][0])}</b><span>${esc(r[lang][1])}</span></div>`).join('')}</div>` : ''}
@@ -2729,7 +2729,7 @@ function renderLeader() {
         <a class="btn" href="${esc(ld.web)}" target="_blank" rel="noopener">${ic('globe')}<span>${esc(l.web)}</span></a>` : ''}</div>
       <div>
         <div class="cline"><b>${esc(l.phone)}</b><span>${esc(ld.phone)}</span><button class="btn small" type="button" data-copy="${esc(ld.phone)}">${ic('copy')}<span>${esc(l.copy)}</span></button></div>
-        <div class="cline"><b>${esc(l.mail)}</b><span>${esc(ld.email)}</span><button class="btn small" type="button" data-copy="${esc(ld.email)}">${ic('copy')}<span>${esc(l.copy)}</span></button></div>
+        <div class="cline"><b>${esc(l.mail)}</b><span>${esc(mailNow(ld.email))}</span><button class="btn small" type="button" data-copy="${esc(mailNow(ld.email))}">${ic('copy')}<span>${esc(l.copy)}</span></button></div>
       </div>
       <p style="margin:0;color:#3B5168">${esc(ld.group[lang])}</p>
     </section>
@@ -2823,6 +2823,8 @@ function open(quiet) {
 window.MWX = { get T() { return T; }, get lang() { return lang; }, get L() { return L; }, get tab() { return tab; }, get checks() { return checks; }, get fieldState() { return fieldState; },
   KEY, store, esc, ic, reduce, tripState, countText, sunTimes, sunCountdown, todayDate, dateLabel, flightRows, schedSteps, storyRead, goto, setTab, goDay, journey, saveField, renderField, localToday };
 
+// the address shown to travelers: the old one, still inside some vaults, shows as the current one
+function mailNow(e) { return e === 'contact@matanwildphotography.com' ? 'contact@mw-phototours.com' : e; }
 // ---------- start ----------
 applyLang();
 (async () => {

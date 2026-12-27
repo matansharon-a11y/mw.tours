@@ -42,6 +42,8 @@ commit finished work straight to `main`; there is no build step.
   `tc1` name badge = initials, `tc2` countdown = plane icon (full text as tooltip), `tc3` tabs = icons (names as tooltips).
 - Facts row (Length, Group size…): round gold-edged icon rings, icon centred (`.fact .ring`; the text rule is `.fact>div>span`).
 - Leader role line: "Expedition leader, founder of MW Photo Tours" (`leader.role`), on every expedition.
+- Leader email: travelers see contact@mw-phototours.com. Vaults built before 28.12.2026 still hold the old address; the page swaps it
+  when it shows it (`mailNow`). New vaults use the new address.
 - Leader room: no "behind the scenes" photo/caption (`leader.band` is ignored); bio and story in one column.
 - Leader: optional `leader.web` adds a third button (globe) beside WhatsApp and Instagram; its label is "Website" unless the
   vault sets `ui.<lang>.l.web` (Ladakh: Matan's digital business card, contactmatan.mw.photography, "My business card", 18.11.2026).
