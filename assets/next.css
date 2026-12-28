@@ -12,8 +12,8 @@
 /* the floating way back is only for the map (back to the day-by-day you came from) */
 .nx body:not([data-nx-tab=route]) #back{display:none}
 
-/* Today already carries the countdown and the way to Help */
-.nx #hnudge{display:none}
+/* the "read this first" message shows on Today, the opening tab, until it is opened or closed once (back on 28.12.2026, Matan) */
+.nx body:not([data-nx-tab=today]) #hnudge{display:none}
 .nx body[data-nx-tab=today] #chip{display:none}
 /* ---- Field | Stories switch ---- */
 #nx-seg{position:fixed;z-index:24;top:calc(var(--top) + env(safe-area-inset-top) + 10px);left:50%;transform:translateX(-50%);display:none;padding:4px;gap:2px;border-radius:var(--pill);background:rgba(10,9,8,.82);border:1px solid var(--line)}

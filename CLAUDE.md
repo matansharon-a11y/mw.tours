@@ -113,7 +113,7 @@ commit finished work straight to `main`; there is no build step.
   pill at the top of Essentials), phone photos and videos to roll.mw.photography, steps and questions. All its words and styles are in `assets/guide.js`
   (`window.MWGuide`, loaded before the page script); bump its `?v=` in every tour page when it changes. The page only calls it
   (`renderHelp`, `helpNudge`); the example exercise is the tour's own first one with a photo. Not in the vault.
-- Before and during a trip, a small card on the map and a gold dot on the tab point there, until it is opened or closed once on that
+- Before and during a trip, a small card on Today (never remove it, Matan 28.12.2026) and a gold dot on the tab point there, until it is opened or closed once on that
   device (`mw-tour-<slug>-help`); never after the trip, never in the admin's view-as. Direct link: `<tour>/#help` (works after sign-in).
 - "How do I add a photo?" pill: only on the "Share your photos" card in Essentials (the album on roll.mw.photography).
 
