@@ -121,8 +121,8 @@ commit finished work straight to `main`; there is no build step.
 - One shared layer on top of each page's own code: `assets/next.js` + `assets/next.css` (everything scoped under `html.nx`), fed by
   `window.MWX`, a small set of the page's own functions and state exposed just before `// ---------- start ----------`.
   Bump their `?v=` in every tour page when they change. A new tour copied from an existing folder has it all.
-- Four tabs: Today (`#today`, the opening tab), Map (`route`), Field, Essentials. Stories sits beside Field behind a switch
-  (`#nx-seg`, steps away while scrolling); Leader and Help open from Today. Their tab buttons still exist, hidden.
+- Six tabs (Album and "?" back on the bar, Matan 28.12.2026; keep them visible on every tour): Today (`#today`, the opening tab), Map (`route`), Field, Essentials, Album (`#nx-album`, built in `next.js`, opens this tour's own album, `roll.mw.photography/<tour folder>`; the Essentials card and Help link there too), "?" (Help). Stories sits beside Field behind a switch
+  (`#nx-seg`, steps away while scrolling); Leader opens from Today. The Stories and Leader tab buttons still exist, hidden.
 - Today follows `tripState()`: before = countdown, "Ready for the trip" ring (flights added, each packing list, Help read),
   first-day card, leader card; during = today's plan, golden-light times (the hour after sunrise, the hour before sunset),
   sunset countdown, stay, look-for, today's exercise, tomorrow, the traveler's own record; after = recap totals + record.

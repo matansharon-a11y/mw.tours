@@ -2,9 +2,9 @@
    One small scale for the new parts: type 13 / 15 / 17 / 22 / 30, corners 14 / 22 / pill, gaps 8 / 12 / 16 / 24. */
 .nx{--r1:14px;--r2:22px;--line:rgba(254,251,241,.12);--card:rgba(254,251,241,.045);--bar:68px}
 
-/* ---- four tabs ---- */
-.nx #tabs [data-tab=stories],.nx #tabs [data-tab=leader],.nx #tabs [data-tab=help]{display:none}
-.nx .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* ---- six tabs: Today, Map, Field, Essentials, Album (opens roll.mw.photography), "?" ---- */
+.nx #tabs [data-tab=stories],.nx #tabs [data-tab=leader]{display:none}
+.nx .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 .nx .tabs button{font-size:12.5px;font-weight:500;gap:6px;letter-spacing:.01em}
 .nx .tabs button .ic{width:23px;height:23px}
 .nx .tabs button.nx-on{color:var(--paper)}
@@ -425,3 +425,12 @@ body[data-nx-tab=field] #nx-seg,body[data-nx-tab=stories] #nx-seg{display:flex}
 .nx #help .htwo .hroll img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
 /* side by side, the two pictures start on the same line whatever the length of the sentence above them */
 @media (min-width:760px){.nx #help .htwo>div>p{min-height:3.1em}}
+
+/* ================= Album and "?" back on the bar (Matan, 28.12.2026) ================= */
+.nx #nx-album{order:1}
+.nx #tabs [data-tab=help]{order:2}
+@media (max-width:959px){
+  .nx .tabs{grid-template-columns:1fr 1fr 1fr 1.3fr 1fr 1fr}
+  .nx .tabs button{font-size:11px;padding-inline:0}
+}
+@media (max-width:379px){.nx .tabs{inset-inline:8px;padding:0 4px}.nx .tabs button{font-size:10px}}

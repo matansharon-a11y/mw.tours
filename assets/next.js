@@ -1,8 +1,8 @@
 /* MW Photo Tours · the 2027 layout, shared by every tour (27.12.2026).
  *  • "Today": the home screen. Before the trip a countdown and what is left to get ready; during it, today's plan,
  *    light times and what to look for; after it, a short recap.
- *  • Four tabs (Today, Map, Field, Essentials). Stories sit beside Field (a switch at the top); Leader and Help open
- *    from Today and from the name badge.
+ *  • Six tabs (Today, Map, Field, Essentials, Album, "?"). Stories sit beside Field (a switch at the top); Leader opens
+ *    from Today and from the name badge; Album opens this tour's album on roll.mw.photography.
  * The page hands over what this needs as window.MWX and calls MWNext.render() / MWNext.tab(). Styles: next.css. */
 window.MWNext = (() => {
   'use strict';
@@ -41,6 +41,16 @@ window.MWNext = (() => {
     },
   };
   const X = () => window.MWX;
+  // this tour's own album on the bar (roll.mw.photography/<tour folder>, the same folder name as here): opens in its own window
+  const ALBUM = { he: 'אלבום', en: 'Album' };
+  function albumTab(x) {
+    const bar = $('#tabs'); if (!bar) return;
+    let b = $('#nx-album');
+    if (!b) { b = document.createElement('button'); b.id = 'nx-album'; b.type = 'button';
+      b.innerHTML = `${x.ic('camera')}<span></span>`; bar.insertBefore(b, $('#t-help'));
+      b.addEventListener('click', () => window.open(`https://roll.mw.photography/${location.pathname.split('/')[1] || ''}?lang=${X().lang}`, '_blank', 'noopener')); }
+    b.lastElementChild.textContent = b.title = ALBUM[x.lang] || ALBUM.en;
+  }
   const $ = (s, r = document) => r.querySelector(s);
   const bg = src => src ? ` style="background-image:url('${String(src).replace(/'/g, '%27')}')"` : '';
   const shift = (hhmm, d) => { const [h, m] = hhmm.split(':').map(Number), t = ((h * 60 + m + d) % 1440 + 1440) % 1440; return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
@@ -131,7 +141,7 @@ window.MWNext = (() => {
   let seenMap = false, seg = null;
   function render() {
     const x = X(), room = $('#today'); if (!x || !x.T || !room) return;
-    document.documentElement.classList.add('nx');
+    document.documentElement.classList.add('nx'); albumTab(x);
     const top = room.scrollTop; room.innerHTML = html(); room.scrollTop = top;
     const w = W[x.lang] || W.en;
     if (!seg) { seg = document.createElement('div'); seg.id = 'nx-seg'; seg.setAttribute('role', 'tablist'); $('#shell').appendChild(seg);
@@ -143,7 +153,7 @@ window.MWNext = (() => {
     document.body.dataset.nxTab = name;
     if (seg) seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.nxSeg === name));
     // the tabs that have no button of their own light the one they live under
-    const own = { stories: 'field', leader: 'today', help: 'today' }[name];
+    const own = { stories: 'field', leader: 'today' }[name];
     document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('nx-on', b.dataset.tab === own));
   }
   function tab(name) {

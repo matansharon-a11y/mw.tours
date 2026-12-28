@@ -4,7 +4,7 @@
  * The tour page calls MWGuide.html(...) for the room and MWGuide.nudge(...) for the pointer shown before the trip.
  */
 window.MWGuide = (() => {
-  const ROLL = 'https://roll.mw.photography/';
+  const ROLL = 'https://roll.mw.photography/' + (location.pathname.split('/')[1] || ''); // this tour's own album
   const W = {
     he: {
       kicker: 'איך זה עובד', title: ['למה זה כאן', 'ואיך משתמשים'],
