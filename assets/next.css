@@ -434,3 +434,7 @@ body[data-nx-tab=field] #nx-seg,body[data-nx-tab=stories] #nx-seg{display:flex}
   .nx .tabs button{font-size:11px;padding-inline:0}
 }
 @media (max-width:379px){.nx .tabs{inset-inline:8px;padding:0 4px}.nx .tabs button{font-size:10px}}
+
+/* photo inspiration row, on Today and at the top of Field (28.12.2026) */
+.nx .nx-insp{border-color:rgba(228,170,124,.4)}
+.nx #field .nx-insp{margin-bottom:28px}

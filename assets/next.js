@@ -43,6 +43,21 @@ window.MWNext = (() => {
   const X = () => window.MWX;
   // this tour's own album on the bar (roll.mw.photography/<tour folder>, the same folder name as here): opens in its own window
   const ALBUM = { he: 'אלבום', en: 'Album' };
+  // photo inspiration: a sheet of its own at <tour>/inspiration/, linked from Today and the top of Field.
+  // A tour that gets a sheet is added here with its files (kept on the phone for the field, like the rest of the tour).
+  const TOUR = location.pathname.split('/')[1] || '';
+  const INSP = {
+    ladakh: ['leopard-snow.jpg', 'silhouette.jpg', 'ibex.jpg', 'fox.jpg', 'scope.jpg', 'kitchen.jpg', 'sunset.jpg'],
+    kerkini: ['flight.jpg', 'landing.jpg', 'front.jpg', 'group.jpg', 'portrait.jpg', 'sun.jpg', 'pair.jpg', 'fishers.jpg'],
+  }[TOUR];
+  const IW = { he: { t: 'השראה לצילום', p: 'פריימים, טכניקות ורשימת צילום' }, en: { t: 'Photo inspiration', p: 'Frames, techniques and a shot list' } };
+  const inspRow = x => { if (!INSP) return ''; const w = IW[x.lang] || IW.en;
+    return `<div class="nx-list nx-insp"><button class="nx-row" type="button" data-nx-insp><span class="nx-ic">${x.ic('spark')}</span><span class="nx-t"><b>${w.t}</b><small>${w.p}</small></span>${x.ic('next', 'nx-chev')}</button></div>`; };
+  let kept = false;
+  const keepInsp = () => { if (!INSP || kept || !('serviceWorker' in navigator)) return; kept = true;
+    setTimeout(() => { if (!navigator.onLine) { kept = false; return; }
+      const u = ['', ...INSP, 'logo.png', 'topo.webp', 'heb.woff2', 'lat.woff2'].map(f => `${location.origin}/${TOUR}/inspiration/${f}`);
+      navigator.serviceWorker.ready.then(g => g.active && g.active.postMessage({ type: 'mw-keep', urls: u })).catch(() => {}); }, 20000); };
   function albumTab(x) {
     const bar = $('#tabs'); if (!bar) return;
     let b = $('#nx-album');
@@ -116,6 +131,7 @@ window.MWNext = (() => {
           ${lists.map(s => { const n = s.check.filter(i => x.checks[i.id]).length; return row('info:ess-' + s.id, s.id === 'camera' || s.id === 'gear' ? 'camera' : s.id === 'clothes' ? 'shirt' : s.id === 'docs' ? 'passport' : s.id === 'health' ? 'health' : 'check', s[lang].title, w.of(n, s.check.length), n === s.check.length, n / s.check.length); }).join('')}
           ${row('help', 'help', w.guide, read ? w.guideOk : w.guideDo, read)}
         </div>
+        ${inspRow(x)}
         <section class="nx-sec"><h3>${w.first}</h3><article class="nx-card nx-day">${dayBlock(d1, w, false)}<div class="nx-btns"><button class="btn small primary" type="button" data-nx-day="${d1.n}">${x.ic('route')}<span>${w.onMap}</span></button><button class="btn small" type="button" data-nx-go="info:blk-days">${w.route}</button></div></article></section>
         ${leaderHTML(w)}${moreHTML(w)}</div>`;
     }
@@ -124,6 +140,7 @@ window.MWNext = (() => {
       return head(`<h1><span>${x.esc(title.a)}</span> <b>${x.esc(title.b)}</b></h1><p class="nx-dates">${x.esc(x.countText(false))}</p>`) +
         `<div class="nx-wrap">
         <article class="nx-card nx-day big">${dayBlock(d, w, true)}<div class="nx-btns"><button class="btn small primary" type="button" data-nx-day="${d.n}">${x.ic('route')}<span>${w.onMap}</span></button></div></article>
+        ${inspRow(x)}
         ${nx ? `<section class="nx-sec"><h3>${w.tomorrow}</h3><article class="nx-card nx-day">${dayBlock(nx, w, false)}</article></section>` : ''}
         ${recordHTML()}
         ${leaderHTML(w)}
@@ -141,7 +158,7 @@ window.MWNext = (() => {
   let seenMap = false, seg = null;
   function render() {
     const x = X(), room = $('#today'); if (!x || !x.T || !room) return;
-    document.documentElement.classList.add('nx'); albumTab(x);
+    document.documentElement.classList.add('nx'); albumTab(x); keepInsp();
     const top = room.scrollTop; room.innerHTML = html(); room.scrollTop = top;
     const w = W[x.lang] || W.en;
     if (!seg) { seg = document.createElement('div'); seg.id = 'nx-seg'; seg.setAttribute('role', 'tablist'); $('#shell').appendChild(seg);
@@ -154,7 +171,7 @@ window.MWNext = (() => {
     if (seg) seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.nxSeg === name));
     // the tabs that have no button of their own light the one they live under
     const own = { stories: 'field', leader: 'today' }[name];
-    document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('nx-on', b.dataset.tab === own));
+    document.querySelectorAll('#tabs [data-tab]').forEach(b => b.classList.toggle('nx-on', b.dataset.tab === own));
   }
   function tab(name) {
     const x = X(); if (!x || !x.T) return;
@@ -164,6 +181,7 @@ window.MWNext = (() => {
       if (x.tripState().k !== 'during' && !x.store.get(x.KEY + '-seen') && !x.reduce) setTimeout(() => { if (X().tab === 'route') x.journey(); }, 500); }
   }
   document.addEventListener('click', e => {
+    if (e.target.closest('[data-nx-insp]')) { location.href = `/${TOUR}/inspiration/?lang=${X().lang}`; return; }
     const g = e.target.closest('[data-nx-go]'); if (g) { X().goto(g.dataset.nxGo); return; }
     const d = e.target.closest('[data-nx-day]'); if (d) { const x = X(); x.setTab('route'); x.goDay(Number(d.dataset.nxDay), false); }
   });
@@ -209,6 +227,7 @@ window.MWNext = (() => {
   }
   function fieldUI() {
     const x = X(), room = $('#field'); if (!x || !x.T || !x.T.field || !room) return;
+    const first = room.querySelector(':scope > .wrap'); if (INSP && first && !room.querySelector('.nx-insp')) first.insertAdjacentHTML('afterbegin', inspRow(x));
     syncLog();
     const w = FW[x.lang] || FW.en, log = logOf(), T = x.T;
     const dayOf = {}; T.days.forEach(d => { (d.look || []).forEach(id => (dayOf['fa-' + id] = dayOf['fa-' + id] || []).push(d)); if (d.exercise) (dayOf['fx-' + d.exercise] = dayOf['fx-' + d.exercise] || []).push(d); });

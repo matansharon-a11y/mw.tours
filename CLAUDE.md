@@ -177,6 +177,11 @@ commit finished work straight to `main`; there is no build step.
   {id: {photo, thumb, focus}}}`; `withCovers` fills only items with no photo. Ladakh uses it for Matan's Thiksey and Shanti Stupa photos.
 - The 2027 layout went live 28.12.2026.
 
+## Photo inspiration sheets (28.12.2026)
+- `<tour>/inspiration/index.html`: frames, techniques and a shot list; opens without a code, so no personal details. Kerkini (Hebrew only,
+  Omer Parchi's photos, credited) and Ladakh (Hebrew + English). A row on Today and at the top of Field opens it (`INSP` in `next.js`:
+  add a tour there with its pictures, which also keeps the sheet on the phone for offline).
+
 ## Offline (in the field without signal)
 - Each tour folder has `sw.js` (one line: `importScripts('../assets/sw-core.js')`); the page registers it. A new tour needs its own `sw.js`.
 - `assets/sw-core.js`: the page from the network when there is signal and from the phone without; pictures, map layers, fonts and
