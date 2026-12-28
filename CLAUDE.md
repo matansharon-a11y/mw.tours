@@ -91,6 +91,8 @@ commit finished work straight to `main`; there is no build step.
   FI 454 KEF→LHR + LY 318 LHR→TLV 17.12, added 19.10.2026);
   Ladakh has one personal entry, for Matan only (same four names; AI 140 TLV→DEL 10.01, AI 2463 DEL→IXL 11.01,
   AI 2464 IXL→DEL 20.01, AI 139 DEL→TLV 21.01, added 18.11.2026);
+  Ladakh plan (Matan, 28.12.2026): nights Leh 1, Chemrey 2, Uley 6, Delhi 1 (Radisson Blu Plaza, 20.01). The group's flight IXL→DEL on day 10 is `fl-back`;
+  Matan's personal patch drops that line, since his own ticket draws it.
   Kerkini the same (IZ 223 TLV→SKG 11.02, IZ 224 SKG→TLV 14.02, added 18.11.2026). Other travelers, and other expeditions, add their own.
   Each flight has a small pencil that opens the sheet on that row.
   Flights shape the map (`withTickets`, rebuilt from `RAW` + `buildMap()` on save): each flight becomes a flight line
