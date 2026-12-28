@@ -147,6 +147,7 @@ body.tc3 .tabs button{padding-inline:12px}body.tc3 .tabs button span{display:non
   -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 calc(var(--tilt-k,0) * 30%));mask-image:linear-gradient(180deg,transparent 0,#000 calc(var(--tilt-k,0) * 30%))}
 #map.titling .ov{opacity:0}
 #mapsvg,#flowsvg,#routesvg{position:absolute;inset:-25%;width:150%;height:150%;display:block;transform-origin:50% 50%;will-change:transform}
+#mapcv{position:absolute;display:block;pointer-events:none}
 #flowsvg,#routesvg{pointer-events:none}
 #mapsvg #g-wide,#mapsvg #g-near,#mapsvg #g-areas,#routesvg #g-fly,#mapsvg #g-rivers{transition:opacity .35s}
 /* the horizon fade is only needed while the camera leans in (flights); without a tilt it cost a full extra pass every frame */
@@ -852,7 +853,7 @@ body.lite #flowsvg .flow,body.lite .spot i::after,body.lite .mk.here .dot::befor
     <main>
       <section class="room" id="route" aria-labelledby="t-route">
         <div id="map">
-          <div class="stage"><svg id="mapsvg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg><svg id="flowsvg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg><svg id="routesvg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg></div>
+          <div class="stage"><canvas id="mapcv" aria-hidden="true"></canvas><svg id="mapsvg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg><svg id="flowsvg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg><svg id="routesvg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg></div>
           <div id="tint"><canvas id="stars"></canvas></div>
           <div class="sky" id="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <div class="sky" id="mist" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -1250,13 +1251,13 @@ const visibleStories = () => T.stories.filter(s => filter === 'all' || s.kind ==
 
 function buildMap() {
   const river = GEO.paths.mainRiver || GEO.paths.brahmaputra || '';
-  const imgs = GEO.images.map((im, i) => `<image data-im="${i}" href="${im.src}" x="${im.x}" y="${im.y}" width="${im.w}" height="${im.h}" preserveAspectRatio="none"/>`).join('');
+  loadPics();
   const areas = T.areas.map(a => {
     const [x, y] = P(a.lonlat), rx = a.rx * DEG, ry = (my(a.lonlat[1] - a.ry) - my(a.lonlat[1] + a.ry)) / 2;
     return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${a.rot} ${x} ${y})" fill="url(#glow)"/>`;
   }).join('');
   svg.innerHTML = `<defs><radialGradient id="glow"><stop offset="0" stop-color="#C9E2A8" stop-opacity=".22"/><stop offset=".6" stop-color="#A9C48C" stop-opacity=".1"/><stop offset="1" stop-color="#A9C48C" stop-opacity="0"/></radialGradient></defs>
-    <g>${imgs}</g><g id="g-areas">${areas}</g>
+    <g id="g-areas">${areas}</g>
     <g id="g-wide"><path class="bd" d="${GEO.paths.bordersWide}"/><path class="rv" d="${GEO.paths.riversWide}"/></g>
     <g id="g-near"><path class="st" d="${GEO.paths.states || ''}"/><path class="bd" d="${GEO.paths.bordersNear || ''}"/><g id="g-rivers"><path class="rv" d="${GEO.paths.riversNear || ''}"/><path class="rv big" d="${river}"/></g></g>`;
   // the route lines are drawn bit by bit as a day plays: on their own layer, so the rest of the map isn't redrawn with them
@@ -1470,7 +1471,60 @@ function clipAllDashed(box) {
   routeSvg.querySelectorAll(DASHED).forEach(clipDashed);
   flowSvg.querySelectorAll('.flow').forEach(clipDashed);
 }
-// Smooth map: redrawing the whole map picture (satellite images, borders, rivers) is the slow part, so it's
+// The satellite pictures live on a canvas (#mapcv), drawn again on every camera move. They used to be inside the SVG, and
+// iPhones dropped the whole picture for half a second (a black map) whenever it was redrawn in the middle of a flight.
+// A canvas keeps showing its last picture until the next one is ready, so the map never goes blank.
+const PIC_MAX = 8e6;   // canvas size limit in pixels (phones refuse canvases above about 16 million)
+const mapCv = $('#mapcv'), mapCx = mapCv.getContext('2d');
+let pics = null, cvKey = '';
+function loadPics() {
+  if (pics) return;   // the map is rebuilt when flights change; the pictures stay
+  pics = GEO.images.map(() => null);
+  GEO.images.forEach((im, i) => {
+    const el = new Image(); let tries = 0;
+    el.onload = async () => {
+      let p = el;
+      try { await el.decode(); p = await createImageBitmap(el); } catch (e) {}   // opened in advance, so no frame waits for it
+      pics[i] = p; drawPics();
+    };
+    el.onerror = () => { if (tries++ < 4) setTimeout(() => { el.src = im.src; }, 1500 * tries); };
+    el.src = im.src;
+  });
+}
+function drawPics() {
+  if (!pics || W < 2 || H < 2) return;
+  const bleed = tilt > 0.05 ? MAP_BLEED : 1;   // a leaning camera sees past the screen's edges
+  const cw = W * bleed, ch = H * bleed;
+  const r = Math.min(document.body.classList.contains('lite') ? 1.5 : 3, devicePixelRatio || 1, Math.sqrt(PIC_MAX / (cw * ch)));
+  const key = [cw, ch, r].join();
+  if (key !== cvKey) {
+    cvKey = key;
+    mapCv.width = Math.round(cw * r); mapCv.height = Math.round(ch * r);
+    Object.assign(mapCv.style, { left: (W - cw) / 2 + 'px', top: (H - ch) / 2 + 'px', width: cw + 'px', height: ch + 'px' });
+  }
+  const pw = mapCv.width, ph = mapCv.height, w = cw / view.s, h = ch / view.s, vx = view.x - w / 2, vy = view.y - h / 2, kx = pw / w, ky = ph / h;
+  mapCx.clearRect(0, 0, pw, ph);
+  mapCx.imageSmoothingQuality = 'medium';
+  // only the part of each picture that is on screen; the whole-world base only where the tour's own world map ends
+  const wi = GEO.images.findIndex(im => !/world-base/.test(im.src)), world = GEO.images[wi];
+  const mw = w / 4, mh = h / 4;   // a margin: that map's own edges fade out
+  const inside = world && pics[wi] && vx - mw >= world.x && vy - mh >= world.y && vx + w + mw <= world.x + world.w && vy + h + mh <= world.y + world.h;
+  GEO.images.forEach((im, i) => {
+    const p = pics[i];
+    if (!p || (inside && /world-base/.test(im.src))) return;
+    const iw = p.naturalWidth || p.width, ih = p.naturalHeight || p.height, ax = iw / im.w, ay = ih / im.h;
+    const x0 = Math.max(0, Math.floor((vx - im.x) * ax) - 2), x1 = Math.min(iw, Math.ceil((vx + w - im.x) * ax) + 2);
+    const y0 = Math.max(0, Math.floor((vy - im.y) * ay) - 2), y1 = Math.min(ih, Math.ceil((vy + h - im.y) * ay) + 2);
+    if (x1 <= x0 || y1 <= y0) return;
+    mapCx.drawImage(p, x0, y0, x1 - x0, y1 - y0, (im.x + x0 / ax - vx) * kx, (im.y + y0 / ay - vy) * ky, (x1 - x0) / ax * kx, (y1 - y0) / ay * ky);
+  });
+}
+// a phone may empty the canvas while the page is in the background: draw it again on the way back
+document.addEventListener('visibilitychange', () => { if (!document.hidden) drawPics(); });
+addEventListener('pageshow', drawPics);
+mapCv.addEventListener('contextrestored', drawPics);
+
+// Smooth map: redrawing the map's lines (borders, rivers, routes) is the slow part, so it's
 // done only now and then (commitMap). In between, the picture already drawn is just moved and scaled on the
 // graphics chip (a CSS transform), which phones do at full speed. The picture is drawn with a margin around
 // the screen (MAP_BLEED), so panning or zooming out doesn't show an empty edge before the next redraw, and it
@@ -1496,14 +1550,6 @@ function commitMap(still, wide) {
   groups[3].style.opacity = clamp((420 - ppd) / 160, 0, 1); // flight arcs step back at park scale
   groups[4].style.opacity = rivers;                          // up close the satellite shows the real river
   flowSvg.style.opacity = near * rivers;                     // the river's drifting dashes follow the river
-  // draw only the map pictures that are (nearly) on screen; the whole-world base only where the tour's own world map ends
-  const inside = im => vx >= im.x && vy >= im.y && vx + w <= im.x + im.w && vy + h <= im.y + im.h;
-  const world = GEO.images.find(im => !/world-base/.test(im.src));
-  $$('image[data-im]', svg).forEach(el => {
-    const im = GEO.images[+el.dataset.im];
-    const on = im.x < vx + w && im.x + im.w > vx && im.y < vy + h && im.y + im.h > vy && !(/world-base/.test(im.src) && world && inside(world));
-    if (el._on !== on) { el._on = on; el.style.display = on ? '' : 'none'; }
-  });
   if (still) { mapEl.classList.remove('moving'); measureOverlay(); }
   probeLiteIdle();
 }
@@ -1567,6 +1613,7 @@ function render() {
     probeLite();
     clearTimeout(sharpT); sharpT = setTimeout(() => commitMap(true), 140);
   }
+  drawPics();
   placeOverlay();
 }
 
@@ -1738,7 +1785,8 @@ function tiltTo(deg, ms = 1000) {
       const k = ms ? Math.min(1, (now - t0) / ms) : 1;
       tilt = from + (deg - from) * easeSine(k);
       for (const st of stages) { st.style.setProperty('--tilt', tilt.toFixed(2) + 'deg'); st.style.setProperty('--tz', (1 + tilt / 90).toFixed(3)); st.style.setProperty('--tilt-k', (tilt / 50).toFixed(3)); }
-      mapEl.classList.toggle('tilted', tilt > 0.05);
+      const leans = tilt > 0.05, was = mapEl.classList.contains('tilted');
+      if (leans !== was) { mapEl.classList.toggle('tilted', leans); drawPics(); }
       if (k < 1) requestAnimationFrame(step); else res();
     };
     requestAnimationFrame(step);

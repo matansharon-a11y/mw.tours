@@ -70,8 +70,9 @@ commit finished work straight to `main`; there is no build step.
   calendar") side by side right after it (no per-tour title override). The top of Essentials has one "Flights" pill
   (jumps to the block); adding happens only in the block. In Essentials the Flights block comes first, above the
   Day by day (the pills follow the same order: Flights, Day by day).
-- Map pictures: only those on screen are drawn, and `world-base` only where the tour's own world map ends (`render()`).
-  Keep each map picture at about 2000 px or less (big ones get dropped and redrawn on phones: flicker).
+- Map pictures live on a canvas (`#mapcv`, `drawPics()`), drawn on every camera move, never inside the SVG (28.12.2026: iPhones
+  dropped the whole SVG picture mid-flight, half a second of black map). The SVGs hold only lines and glows. Only the part of each
+  picture on screen is drawn, and `world-base` only where the tour's own world map ends. Keep each map picture at about 2000 px or less.
 - Flights, typed by each traveler: the + in the Flights block header (`assets/flights.js`: From/To picked from
   `assets/airports.js`, 3,244 airports with scheduled service from OurAirports, loaded when the sheet opens; date, times,
   flight no. optional; times: one field each that opens hour (00–23) / minute scroll wheels; 24-hour everywhere,
@@ -190,8 +191,8 @@ commit finished work straight to `main`; there is no build step.
   (`sessionStorage`); the old "forever" flag in `localStorage` is removed on load. In light mode the top and bottom bars are solid.
 - Frosted glass (backdrop blur) only on the top bar, the bottom tabs, the day card, the timeline and the pop-up; never on the
   small round map buttons or the story filters (solid `rgba(10,9,8,.82)`).
-- While the camera flies by itself (`fly`, `flyOn`), the map picture is drawn wider and softer (`FLY_WIDE`), so it is redrawn
-  far less often on the way; it is redrawn sharp when the flight ends. A finger drag or pinch never gets the soft picture.
+- While the camera flies by itself (`fly`, `flyOn`), the map's lines are drawn wider and softer (`FLY_WIDE`), so they are redrawn
+  far less often on the way; they are redrawn sharp when the flight ends. A finger drag or pinch never gets the soft picture.
 - Names on the map step aside (`declutter`, class `cov`): a plain map name fades under a stop's tag, a story pin, a count,
   the stories circle or the day's spot; an airport tag fades under a stop, the spot or the circle. Sizes are measured once at rest.
 - Hover looks sit inside `@media (hover:hover)`; buttons have a small press (`:active`); no tap highlight.
